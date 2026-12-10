@@ -9,6 +9,7 @@ What it reads (all set up once, see DRIVE-SETUP.md):
                                           a longer description from the Drive "Description" field)
   * a Drive folder "News photos"       -> pictures that the news sheet refers to by file name
   * a Google Sheet "GDCL news"         -> one row per news item / event / announcement
+  * a second tab "Publications" in it  -> one row per paper (optional, needs PUBS_SHEET_GID)
 
 Results are stored in the folder  .drive-cache/  (photos already shrunk, plus two small data files).
 build.py merges them with data/news.yml and data/gallery.yml.
@@ -297,6 +298,68 @@ def parse_news(csv_text, news_photos):
     return items
 
 
+PUB_HEADERS = {
+    "year": "year", "type": "type", "title": "title", "authors": "authors", "author": "authors",
+    "venue": "venue", "journal": "venue", "conference": "venue", "published in": "venue",
+    "status": "status", "link label": "l1", "link text": "l1", "link": "l1", "link url": "u1", "url": "u1",
+    "doi": "u1", "link 2 label": "l2", "link 2 text": "l2", "link 2 url": "u2",
+}
+PUB_TYPE_WORDS = {"journal": "journal", "journal paper": "journal", "article": "journal",
+                  "conference": "conference", "conference paper": "conference", "proceedings": "conference",
+                  "report": "report", "technical report": "report", "preprint": "report"}
+
+
+def parse_publications(csv_text):
+    """Rows of the publications sheet -> list of dicts in the same shape as data/publications.yml."""
+    rows = list(csv.reader(io.StringIO(csv_text)))
+    if not rows:
+        raise RuntimeError("the sheet is empty.")
+    header = [PUB_HEADERS.get(re.sub(r"[\s_]+", " ", h.strip().lower()), "") for h in rows[0]]
+    need = {"year", "type", "title", "authors", "venue"}
+    if not need <= set(header):
+        raise RuntimeError("the first row must contain the headings Year, Type, Title, Authors and Venue "
+                           "(see publications-sheet-template.csv). Is this the right tab?")
+    items = []
+    for n, row in enumerate(rows[1:], start=2):
+        cell = {}
+        for h, v in zip(header, row):
+            if h and v.strip() and h not in cell:
+                cell[h] = v.strip()
+        if not cell:
+            continue
+        where = f"Publications sheet, row {n}"
+        title = cell.get("title", "")
+        missing = [k.capitalize() for k in ("year", "type", "title", "authors", "venue") if not cell.get(k)]
+        if missing:
+            warn(f"{where} ('{title[:50]}'): skipped because {', '.join(missing)} is empty.")
+            continue
+        m = re.search(r"(19|20)\d{2}", cell["year"])
+        ptype = PUB_TYPE_WORDS.get(cell["type"].strip().lower())
+        if not m:
+            warn(f"{where} ('{title[:50]}'): skipped because the year '{cell['year']}' is not a year such as 2026.")
+            continue
+        if not ptype:
+            warn(f"{where} ('{title[:50]}'): skipped because the type '{cell['type']}' is not Journal, "
+                 f"Conference or Report.")
+            continue
+        item = {"year": int(m.group(0)), "type": ptype, "title": title, "authors": cell["authors"],
+                "venue": cell["venue"]}
+        if cell.get("status"):
+            item["status"] = cell["status"]
+        links = []
+        for lab, url in (("l1", "u1"), ("l2", "u2")):
+            if cell.get(url):
+                u = safe_url(cell[url])
+                if u:
+                    links.append({"label": cell.get(lab) or "Link", "url": u})
+                else:
+                    warn(f"{where} ('{title[:50]}'): a link was ignored because it does not start with https://")
+        if links:
+            item["links"] = links
+        items.append(item)
+    return items
+
+
 def main():
     key = os.environ.get("DRIVE_API_KEY", "").strip()
     life = os.environ.get("DRIVE_LIFE_FOLDER_ID", "").strip()
@@ -326,9 +389,20 @@ def main():
             (CACHE / "news.json").write_text(json.dumps(items, ensure_ascii=False))
         except Exception as e:
             warn(f"News sheet: {e} (keeping the previous copy).")
-    n_g = len(json.loads((CACHE / "gallery.json").read_text())) if (CACHE / "gallery.json").exists() else 0
-    n_n = len(json.loads((CACHE / "news.json").read_text())) if (CACHE / "news.json").exists() else 0
-    print(f"Drive sync finished: {n_g} gallery photos, {n_n} news rows, {len(warnings)} warnings.")
+    pubs_gid = os.environ.get("PUBS_SHEET_GID", "").strip()
+    pubs_sheet = os.environ.get("PUBS_SHEET_ID", "").strip() or sheet
+    if pubs_sheet and (pubs_gid or os.environ.get("PUBS_SHEET_ID", "").strip()):
+        try:
+            items = parse_publications(fetch_sheet_csv(pubs_sheet, pubs_gid))
+            (CACHE / "publications.json").write_text(json.dumps(items, ensure_ascii=False))
+        except Exception as e:
+            warn(f"Publications sheet: {e} (keeping the previous copy).")
+
+    def count(name):
+        p = CACHE / name
+        return len(json.loads(p.read_text())) if p.exists() else 0
+    print(f"Drive sync finished: {count('gallery.json')} gallery photos, {count('news.json')} news rows, "
+          f"{count('publications.json')} publications, {len(warnings)} warnings.")
 
 
 if __name__ == "__main__":

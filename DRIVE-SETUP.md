@@ -57,6 +57,27 @@ want to be public.
 
 Yellow warnings on the run page name any problem row or photo, for example a date that was not understood.
 
+## Part D (optional): publications in the same Google Sheet
+
+Papers can be kept in a second tab of the same Google Sheet, so lab members add them just like news.
+
+1. In the Google Sheet click the **+** at the bottom left to add a tab and rename it **Publications**. Keep the News tab
+   as the first tab.
+2. In row 1 of the new tab type these headings, exactly (or paste `publications-sheet-template.csv`):
+   `Year, Type, Title, Authors, Venue, Status, Link label, Link URL, Link 2 label, Link 2 URL`
+3. One paper per row. **Type** must be Journal, Conference or Report. **Status** is optional (Submitted or Accepted
+   shows a small badge; leave it empty once the paper is published). Links are optional.
+4. Find the tab's number: click the Publications tab and look at the address bar, which ends in `#gid=123456789`.
+   The digits after `gid=` are the tab number.
+5. In GitHub add one more secret (**Settings > Secrets and variables > Actions**): name `PUBS_SHEET_GID`, value the digits.
+6. Run the workflow. The last line of the sync step now also says `N publications`.
+
+The order and the counters on the Publications page are automatic (newest year first). Papers already in
+`data/publications.yml` stay on the site, so once you have copied them into the sheet, empty that file (replace it with the
+`publications.yml` supplied) so nothing shows twice.
+
+If the publications live in a separate spreadsheet, also add the secret `PUBS_SHEET_ID` with that spreadsheet's ID.
+
 ## If something does not work
 
 | What you see | Meaning and fix |
@@ -67,6 +88,7 @@ Yellow warnings on the run page name any problem row or photo, for example a dat
 | "HTTP 404" for a folder | The folder ID is wrong, or the folder is not shared with Anyone with the link. |
 | "the sheet is not shared" | Share the sheet with Anyone with the link, Viewer (step 6). |
 | A photo is missing | iPhone HEIC photos may need converting to JPG. Check the yellow warnings. |
+| A publication row is missing | The warning names the row: a missing Year/Title/Authors/Venue, or a Type that is not Journal, Conference or Report. |
 | A news row is missing | The row had no title, or a date that was not understood. The warning names the row number. |
 
 ## Good to know

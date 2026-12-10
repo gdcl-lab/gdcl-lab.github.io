@@ -134,7 +134,7 @@ def load_cache(name):
 
 news_raw = news_raw + load_cache("news.json")
 team = load("team.yml") or {}
-pubs_raw = load("publications.yml") or []
+pubs_raw = (load("publications.yml") or []) + load_cache("publications.json")
 research = load("research.yml") or {}
 home = load("home.yml") or {}
 collaborations = load("collaborations.yml") or {}
