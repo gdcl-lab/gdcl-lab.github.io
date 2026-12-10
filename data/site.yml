@@ -11,6 +11,7 @@ url: https://gdcl-lab.github.io
 home_slides: 6
 
 nav:                       # the top menu, in order
+  - {href: index.html, label: Home}
   - {href: about.html, label: About}
   - {href: research.html, label: Research}
   - {href: publications.html, label: Publications}
