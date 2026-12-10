@@ -42,6 +42,8 @@ jobs:
           DRIVE_LIFE_FOLDER_ID: ${{ secrets.DRIVE_LIFE_FOLDER_ID }}
           DRIVE_NEWS_FOLDER_ID: ${{ secrets.DRIVE_NEWS_FOLDER_ID }}
           NEWS_SHEET_ID: ${{ secrets.NEWS_SHEET_ID }}
+          PUBS_SHEET_GID: ${{ secrets.PUBS_SHEET_GID }}
+          PUBS_SHEET_ID: ${{ secrets.PUBS_SHEET_ID }}
       - run: python build.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
