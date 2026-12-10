@@ -108,12 +108,14 @@
 .h-newslist a:hover i{transform:translateX(4px)}
 
 /* Events slideshow */
-.h-show{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/7;max-width:100%;background:var(--navy);box-shadow:0 18px 40px rgba(18,41,74,.18)}
-.h-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.h-show{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;max-width:100%;background:var(--navy);box-shadow:0 18px 40px rgba(18,41,74,.18)}
+.h-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease;pointer-events:none;display:flex;flex-direction:column;background:var(--navy)}
+/* The whole photo is always shown (never cropped); a blurred copy fills any empty space. */
+.h-pic{position:relative;flex:1;min-height:0;overflow:hidden}
+.h-pic::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(22px) brightness(.55)}
 .h-slide.on{opacity:1;pointer-events:auto}
-.h-slide img{width:100%;height:100%;object-fit:cover}
-.h-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,20,40,.95) 0%,rgba(7,20,40,.6) 40%,rgba(7,20,40,0) 75%)}
-.h-slide figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:30px 40px 54px;color:#fff;max-width:760px}
+.h-slide img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.h-slide figcaption{position:relative;z-index:1;flex:none;padding:16px 40px 40px;color:#fff;background:linear-gradient(0deg,#071428,#0d2240)}
 .h-slide time{font-family:Montserrat,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9fe3c6}
 .h-slide h3{color:#fff;font-size:clamp(1.15rem,2.4vw,1.7rem);margin:6px 0 8px;text-wrap:balance}
 .h-slide p{color:#cfe0f3;font-size:.98rem}
@@ -134,7 +136,7 @@
   .h-newslist a{grid-template-columns:1fr auto;gap:4px 12px}
   .h-newslist time{grid-column:1/-1}
   .h-show{aspect-ratio:3/4}
-  .h-slide figcaption{padding:20px 20px 48px}
+  .h-slide figcaption{padding:14px 20px 40px}
   .h-dots{left:20px}
   .h-nav{top:30%;width:40px;height:40px}
   .h-eqs .eq:nth-child(n+6){display:none}
