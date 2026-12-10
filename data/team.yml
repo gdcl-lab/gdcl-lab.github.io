@@ -116,6 +116,16 @@ groups:
     # scholar: https://scholar.google.com/citations?user=...
     # orcid: https://orcid.org/0000-0000-0000-0000
     # researchgate: https://www.researchgate.net/profile/...
+- title: Alumni
+  subtitle: Where our students went next
+  style: list
+  people:
+  - name: Tedo Gera
+    year: '2025'
+    detail: Joint PhD, IIT Indore and MIT Ethiopia
+  - name: Minyahil Tanashu
+    year: '2025'
+    detail: Joint PhD, IIT Indore and MIT Ethiopia
 - title: B.Tech project students
   subtitle: Current and past
   style: list
@@ -166,14 +176,4 @@ groups:
   - name: Isha Shree
     year: '2024'
     detail: MNIT Jaipur
-- title: Alumni
-  subtitle: Where our students went next
-  style: list
-  people:
-  - name: Tedo Gera
-    year: '2025'
-    detail: Joint PhD, IIT Indore and MIT Ethiopia
-  - name: Minyahil Tanashu
-    year: '2025'
-    detail: Joint PhD, IIT Indore and MIT Ethiopia# TEAM
 
