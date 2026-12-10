@@ -63,5 +63,5 @@
 
 {# One photo in a gallery grid; clicking opens the enlarged view (script.js). #}
 {% macro gal_item(ph) -%}
-<a href="{{ ph.photo }}" data-caption="{{ ph.caption or '' }}"><img src="{{ ph.photo }}" alt="{{ ph.caption or '' }}"{% if ph.focus %} style="object-position:{{ ph.focus }}"{% endif %} loading="lazy">{% if ph.caption %}<span>{{ ph.caption }}</span>{% endif %}</a>
+<a href="{{ ph.photo }}" data-caption="{{ ph.caption or '' }}" data-desc="{{ ph.description or '' }}"><img src="{{ ph.photo }}" alt="{{ ph.caption or '' }}"{% if ph.focus %} style="object-position:{{ ph.focus }}"{% endif %} loading="lazy">{% if ph.caption %}<span>{{ ph.caption }}</span>{% endif %}</a>
 {%- endmacro %}

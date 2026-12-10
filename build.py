@@ -15,6 +15,7 @@ saying which file and which entry to fix. You can read it on GitHub under the "A
 To preview on your own computer (optional):  pip install -r requirements.txt  then  python build.py
 """
 import datetime
+import json
 import re
 import shutil
 import sys
@@ -26,6 +27,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
 DATA = ROOT / "data"
+DRIVE_CACHE = ROOT / ".drive-cache"      # photos and rows pulled from Google Drive / Sheets by sync_drive.py
 MAX_PHOTO_PX = 1800       # photos larger than this are shrunk (the originals in the repo are untouched)
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 PUB_TYPES = {"journal": "Journal", "conference": "Conference", "report": "Report"}
@@ -61,7 +63,7 @@ def check_file(ref, where):
         return
     if re.match(r"https?://", ref):
         return
-    if not (ROOT / ref).is_file():
+    if not (ROOT / ref).is_file() and not (DRIVE_CACHE / ref).is_file():
         near = [p.name for p in (ROOT / ref).parent.glob("*")] if (ROOT / ref).parent.is_dir() else []
         hint = ""
         if near:
@@ -117,6 +119,20 @@ def need(d, keys, where):
 # ----------------------------------------------------------------------------- load data
 site = load("site.yml") or {}
 news_raw = load("news.yml") or []
+
+
+def load_cache(name):
+    """Items pulled from Google by sync_drive.py (absent when Drive sync is not set up)."""
+    path = DRIVE_CACHE / name
+    if path.is_file():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            warnings.append(f"The saved Google data '{name}' could not be read and was ignored.")
+    return []
+
+
+news_raw = news_raw + load_cache("news.json")
 team = load("team.yml") or {}
 pubs_raw = load("publications.yml") or []
 research = load("research.yml") or {}
@@ -131,7 +147,7 @@ for i, n in enumerate(news_raw, 1):
         err(f"data/news.yml: item {i} is not in the expected format.")
         continue
     where = f"data/news.yml, item {i} ('{n.get('title', '?')}')"
-    need(n, ["date", "title", "text"], where)
+    need(n, ["date", "title"], where)
     n = dict(n)
     n["sort_key"], n["date_display"] = norm_date(n.get("date"), where)
     check_file(n.get("photo"), where)
@@ -167,6 +183,7 @@ need(pi, ["name"], "data/team.yml, principal investigator")
 pi["initials"] = pi.get("initials") or initials(pi.get("name", ""))
 pi["profile_links"] = profile_links(pi)
 check_file(pi.get("photo"), "data/team.yml, principal investigator")
+check_file((pi.get("links") or {}).get("cv"), "data/team.yml, principal investigator")
 pi.setdefault("links", {})
 for g in team.get("groups") or []:
     for j, p in enumerate(g.get("people") or [], 1):
@@ -175,6 +192,7 @@ for g in team.get("groups") or []:
         p["initials"] = p.get("initials") or initials(p.get("name", ""))
         p["profile_links"] = profile_links(p)
         check_file(p.get("photo"), where)
+        check_file(p.get("cv"), where)
 
 # research + home
 for t in research.get("themes") or []:
@@ -198,13 +216,13 @@ for g in collaborations.get("groups") or []:
 
 # gallery
 photos = []
-for i, ph in enumerate(gallery.get("photos") or [], 1):
+for i, ph in enumerate((gallery.get("photos") or []) + load_cache("gallery.json"), 1):
     where = f"data/gallery.yml, photo {i}"
     need(ph, ["photo"], where)
     ph = dict(ph)
     check_file(ph.get("photo"), where)
     ph["sort_key"], ph["date_display"] = norm_date(ph["date"], where) if ph.get("date") else ("0000-00-00", "")
-    if not ph.get("caption"):
+    if not ph.get("caption") and not ph.get("file_name"):         # photos from Google Drive may legitimately have no caption
         warnings.append(f"{where}: add a  caption:  line (it is also the text read aloud to visually impaired visitors).")
     photos.append(ph)
 photos.sort(key=lambda ph: ph["sort_key"], reverse=True)
@@ -243,8 +261,9 @@ for f in ROOT.glob("*"):
     if f.is_file() and (f.suffix in {".css", ".js"} or f.name == "CNAME"):
         shutil.copy(f, OUT / f.name)
 
-if (ROOT / "fonts").is_dir():
-    shutil.copytree(ROOT / "fonts", OUT / "fonts")
+for folder in ("fonts", "files"):          # fonts, and PDFs such as CVs
+    if (ROOT / folder).is_dir():
+        shutil.copytree(ROOT / folder, OUT / folder)
 (OUT / ".nojekyll").write_text("")
 
 urls = [f"{site.get('url', '').rstrip('/')}/{p.name if p.name != 'index.html' else ''}" for p in pages if p.name != "404.html"]
@@ -259,13 +278,18 @@ def copy_images():
         from PIL import Image, ImageOps
     except ImportError:
         shutil.copytree(ROOT / "images", OUT / "images")
+        if (DRIVE_CACHE / "images").is_dir():
+            shutil.copytree(DRIVE_CACHE / "images", OUT / "images", dirs_exist_ok=True)
         warnings.append("Pillow is not installed, so photos were copied without shrinking.")
         return
     shrunk = 0
-    for src in sorted((ROOT / "images").rglob("*")):
+    sources = [(ROOT, p) for p in (ROOT / "images").rglob("*")]
+    if (DRIVE_CACHE / "images").is_dir():                              # photos synced from Google Drive
+        sources += [(DRIVE_CACHE, p) for p in (DRIVE_CACHE / "images").rglob("*")]
+    for base, src in sorted(sources, key=lambda t: str(t[1])):
         if not src.is_file() or src.name == "README.txt":
             continue
-        dst = OUT / src.relative_to(ROOT)
+        dst = OUT / src.relative_to(base)
         dst.parent.mkdir(parents=True, exist_ok=True)
         ext = src.suffix.lower()
         if ext in {".jpg", ".jpeg", ".png"} and not src.name.lower().startswith(("logo", "favicon")):

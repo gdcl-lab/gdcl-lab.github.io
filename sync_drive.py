@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""
+Pulls photos and news from Google Drive / Google Sheets into the website build.
+
+GitHub runs this automatically (see .github/workflows/deploy.yml) before build.py. You never run it by hand.
+
+What it reads (all set up once, see DRIVE-SETUP.md):
+  * a Drive folder "Life in the lab"   -> the photo gallery (date and caption come from the file name,
+                                          a longer description from the Drive "Description" field)
+  * a Drive folder "News photos"       -> pictures that the news sheet refers to by file name
+  * a Google Sheet "GDCL news"         -> one row per news item / event / announcement
+
+Results are stored in the folder  .drive-cache/  (photos already shrunk, plus two small data files).
+build.py merges them with data/news.yml and data/gallery.yml.
+
+If anything goes wrong (Google unreachable, a typo in the sheet), the problem is printed as a warning and the
+last good copy in .drive-cache is kept, so the website still publishes.
+"""
+import csv
+import datetime
+import io
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CACHE = ROOT / ".drive-cache"
+API = "https://www.googleapis.com/drive/v3"
+MAX_LIFE_PHOTOS = 60          # newest photos kept for the gallery
+MAX_PX = 1800                 # photos are shrunk to this many pixels on the long side
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
+
+warnings = []
+
+
+def warn(msg):
+    warnings.append(msg)
+    print(f"::warning::{msg}")          # shows up as a yellow note on the GitHub Actions page
+    sys.stdout.flush()
+
+
+# ------------------------------------------------------------------ network (kept tiny so it can be replaced in tests)
+def http_get(url, timeout=60):
+    req = urllib.request.Request(url, headers={"User-Agent": "gdcl-website-sync"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        body = ""
+        try:
+            body = e.read().decode("utf-8", "replace")[:300]
+        except Exception:
+            pass
+        raise RuntimeError(f"Google answered HTTP {e.code} {e.reason}. {body}".strip()) from None
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"Could not reach Google ({e.reason}).") from None
+
+
+def api_json(key, path, params):
+    q = urllib.parse.urlencode({**params, "key": key})
+    return json.loads(http_get(f"{API}{path}?{q}"))
+
+
+def list_images(key, folder_id):
+    files, token = [], None
+    while True:
+        params = {
+            "q": f"'{folder_id}' in parents and trashed=false and mimeType contains 'image/'",
+            "fields": "nextPageToken,files(id,name,description,mimeType,createdTime,modifiedTime,imageMediaMetadata(time))",
+            "pageSize": 200,
+            "orderBy": "createdTime desc",
+        }
+        if token:
+            params["pageToken"] = token
+        d = api_json(key, "/files", params)
+        files += d.get("files", [])
+        token = d.get("nextPageToken")
+        if not token:
+            return files
+
+
+def download(key, file_id):
+    q = urllib.parse.urlencode({"alt": "media", "key": key})
+    return http_get(f"{API}/files/{file_id}?{q}", timeout=180)
+
+
+def fetch_sheet_csv(sheet_id, gid=""):
+    url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv"
+    if gid:
+        url += f"&gid={gid}"
+    raw = http_get(url)
+    text = raw.decode("utf-8-sig", "replace")
+    if text.lstrip().lower().startswith(("<!doctype", "<html")):
+        raise RuntimeError("the sheet is not shared. Open it, click Share, and set General access to "
+                           "'Anyone with the link' (Viewer).")
+    return text
+
+
+# ------------------------------------------------------------------ helpers
+def slug(text, n=40):
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return s[:n].strip("-") or "photo"
+
+
+def norm_date(value):
+    """Return YYYY-MM-DD, YYYY-MM or YYYY, or None if it cannot be understood."""
+    s = str(value or "").strip()
+    if not s:
+        return None
+    m = re.fullmatch(r"(\d{4})(?:[-/.](\d{1,2})(?:[-/.](\d{1,2}))?)?", s)
+    if m:
+        y, mo, d = m.groups()
+        if mo is None:
+            return y
+        if not 1 <= int(mo) <= 12:
+            return None
+        if d is None:
+            return f"{y}-{int(mo):02d}"
+        try:
+            datetime.date(int(y), int(mo), int(d))
+        except ValueError:
+            return None
+        return f"{y}-{int(mo):02d}-{int(d):02d}"
+    day_first = ["%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%d %b %Y", "%d %B %Y", "%b %d, %Y", "%B %d, %Y"]
+    for fmt in day_first:
+        try:
+            return datetime.datetime.strptime(s, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    for fmt in ("%b %Y", "%B %Y"):
+        try:
+            return datetime.datetime.strptime(s, fmt).strftime("%Y-%m")
+        except ValueError:
+            pass
+    return None
+
+
+NAME_DATE = re.compile(r"^\s*(\d{4}(?:[-_.]\d{2}(?:[-_.]\d{2})?)?)[\s_\-–]+(.+?)\s*$")
+JUNK_NAME = re.compile(r"^(img|dsc|dscn|pxl|photo|image|vid|whatsapp image|screenshot)[\s_\-]*[\d\s_\-.()at]*$", re.I)
+
+
+def caption_and_date(file):
+    """File name '2027-02-14 Workshop on HVDC.jpg' -> ('2027-02-14', 'Workshop on HVDC')."""
+    stem = Path(file["name"]).stem
+    date = None
+    caption = ""
+    m = NAME_DATE.match(stem)
+    if m:
+        date = norm_date(re.sub(r"[_.]", "-", m.group(1)))
+        caption = m.group(2)
+    elif not JUNK_NAME.match(stem) and not re.fullmatch(r"[\d\s_\-.()]+", stem):
+        caption = stem
+    caption = re.sub(r"\s*_\s*", " ", caption).strip()
+    if not date:
+        t = (file.get("imageMediaMetadata") or {}).get("time")        # '2027:02:14 10:11:12'
+        if t and re.match(r"\d{4}:\d{2}:\d{2}", t):
+            date = t[:10].replace(":", "-")
+    if not date:
+        date = (file.get("createdTime") or "")[:10] or None
+    return date, caption
+
+
+def save_photo(data, dest):
+    """Shrink, fix rotation, store as JPEG. Returns True on success."""
+    from PIL import Image, ImageOps
+    try:                                                    # optional: iPhone HEIC photos
+        import pillow_heif
+        pillow_heif.register_heif_opener()
+    except Exception:
+        pass
+    import io as _io
+    with Image.open(_io.BytesIO(data)) as im:
+        im = ImageOps.exif_transpose(im)
+        im.thumbnail((MAX_PX, MAX_PX))
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        im.convert("RGB").save(dest, "JPEG", quality=82, optimize=True, progressive=True)
+    return True
+
+
+def sync_folder(key, folder_id, kind, limit=None):
+    """Mirror one Drive folder into .drive-cache. Returns a list of photo records, or None on failure."""
+    try:
+        files = list_images(key, folder_id)
+    except Exception as e:
+        warn(f"Drive folder for '{kind}': {e} (keeping the previous copy). Check that the folder ID is right "
+             f"and the folder is shared with 'Anyone with the link'.")
+        return None
+    files = [f for f in files if Path(f["name"]).suffix.lower() in IMAGE_EXT]
+    if limit:
+        files = files[:limit]
+    manifest_path = CACHE / "manifest.json"
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    out_dir = CACHE / "images" / "drive" / kind
+    records, keep = [], set()
+    for f in files:
+        rel = f"images/drive/{kind}/{slug(Path(f['name']).stem)}-{f['id'][:8]}.jpg"
+        dest = CACHE / rel.replace("images/", "images/", 1)
+        keep.add(dest.name)
+        cached = manifest.get(f["id"])
+        if not (cached and cached.get("modified") == f.get("modifiedTime") and dest.is_file()):
+            try:
+                save_photo(download(key, f["id"]), dest)
+                manifest[f["id"]] = {"modified": f.get("modifiedTime"), "path": rel}
+            except Exception as e:
+                is_heic = f["name"].lower().endswith((".heic", ".heif"))
+                why = ("iPhone HEIC photos need converting to JPG first" if is_heic
+                       else "it could not be read as a picture" if "identify image" in str(e) else str(e))
+                warn(f"Photo '{f['name']}' in '{kind}' was skipped: {why}.")
+                continue
+        date, caption = caption_and_date(f)
+        records.append({"photo": rel, "file_name": f["name"], "caption": caption,
+                        "description": (f.get("description") or "").strip(), "date": date})
+    if out_dir.is_dir():                                    # remove photos that were deleted from Drive
+        for old in out_dir.iterdir():
+            if old.is_file() and old.name not in keep:
+                old.unlink()
+    CACHE.mkdir(exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest))
+    return records
+
+
+def safe_url(url):
+    url = (url or "").strip()
+    return url if re.match(r"(https?://|mailto:)", url, re.I) else None
+
+
+def yes(value):
+    return str(value or "").strip().lower() in {"yes", "y", "true", "1", "x", "✓"}
+
+
+HEADER_ALIASES = {
+    "date": "date", "category": "category", "type": "category", "title": "title", "headline": "title",
+    "text": "text", "description": "text", "details": "text", "photo": "photo", "image": "photo",
+    "photo file": "photo", "highlight": "highlight", "link label": "l1", "link text": "l1", "link": "l1",
+    "link url": "u1", "url": "u1", "link 2 label": "l2", "link 2 text": "l2", "link 2 url": "u2",
+}
+
+
+def parse_news(csv_text, news_photos):
+    reader = csv.reader(io.StringIO(csv_text))
+    rows = list(reader)
+    if not rows:
+        raise RuntimeError("the sheet is empty.")
+    header = [HEADER_ALIASES.get(re.sub(r"[\s_]+", " ", h.strip().lower()), "") for h in rows[0]]
+    if "date" not in header or "title" not in header:
+        raise RuntimeError("the first row of the sheet must contain the headings 'date' and 'title' "
+                           "(see news-sheet-template.csv).")
+    photo_lookup = {}
+    for rec in news_photos or []:
+        name = rec["file_name"].lower()
+        photo_lookup[name] = rec["photo"]
+        photo_lookup[Path(name).stem] = rec["photo"]
+    items = []
+    for n, row in enumerate(rows[1:], start=2):
+        cell = {}
+        for h, v in zip(header, row):
+            if h and v.strip() and h not in cell:
+                cell[h] = v.strip()
+        if not cell:
+            continue                                        # empty row
+        where = f"News sheet, row {n}"
+        title = cell.get("title")
+        date = norm_date(cell.get("date"))
+        if not title:
+            warn(f"{where}: skipped because the title is empty.")
+            continue
+        if not date:
+            warn(f"{where} ('{title}'): skipped because the date '{cell.get('date', '')}' is not understood. "
+                 f"Use 2027-02-14, 2027-02 or 2027.")
+            continue
+        item = {"date": date, "category": cell.get("category", "News"), "title": title,
+                "text": cell.get("text", ""), "highlight": yes(cell.get("highlight")), "source": "sheet"}
+        p = cell.get("photo")
+        if p:
+            found = photo_lookup.get(p.lower()) or photo_lookup.get(Path(p.lower()).stem)
+            if found:
+                item["photo"], item["alt"] = found, title
+            else:
+                warn(f"{where} ('{title}'): the photo '{p}' was not found in the News photos folder, "
+                     f"so the item is shown without a photo. Check the spelling of the file name.")
+        links = []
+        for lab, url in (("l1", "u1"), ("l2", "u2")):
+            if cell.get(url):
+                u = safe_url(cell[url])
+                if u:
+                    links.append({"label": cell.get(lab) or "Read more", "url": u})
+                else:
+                    warn(f"{where} ('{title}'): a link was ignored because it does not start with https://")
+        if links:
+            item["links"] = links
+        items.append(item)
+    return items
+
+
+def main():
+    key = os.environ.get("DRIVE_API_KEY", "").strip()
+    life = os.environ.get("DRIVE_LIFE_FOLDER_ID", "").strip()
+    news_folder = os.environ.get("DRIVE_NEWS_FOLDER_ID", "").strip()
+    sheet = os.environ.get("NEWS_SHEET_ID", "").strip()
+    gid = os.environ.get("NEWS_SHEET_GID", "").strip()
+    if not (key or sheet):
+        print("Drive sync is not configured (no secrets set): skipping. See DRIVE-SETUP.md.")
+        return
+    CACHE.mkdir(exist_ok=True)
+
+    news_photos = None
+    if key and news_folder:
+        news_photos = sync_folder(key, news_folder, "news")
+        if news_photos is None:                             # failed: reuse the previous list of names
+            prev = CACHE / "news_photos.json"
+            news_photos = json.loads(prev.read_text()) if prev.exists() else []
+        else:
+            (CACHE / "news_photos.json").write_text(json.dumps(news_photos))
+    if key and life:
+        gallery = sync_folder(key, life, "life", MAX_LIFE_PHOTOS)
+        if gallery is not None:
+            (CACHE / "gallery.json").write_text(json.dumps(gallery, ensure_ascii=False))
+    if sheet:
+        try:
+            items = parse_news(fetch_sheet_csv(sheet, gid), news_photos)
+            (CACHE / "news.json").write_text(json.dumps(items, ensure_ascii=False))
+        except Exception as e:
+            warn(f"News sheet: {e} (keeping the previous copy).")
+    n_g = len(json.loads((CACHE / "gallery.json").read_text())) if (CACHE / "gallery.json").exists() else 0
+    n_n = len(json.loads((CACHE / "news.json").read_text())) if (CACHE / "news.json").exists() else 0
+    print(f"Drive sync finished: {n_g} gallery photos, {n_n} news rows, {len(warnings)} warnings.")
+
+
+if __name__ == "__main__":
+    main()

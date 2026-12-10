@@ -10,7 +10,7 @@
   <div class="wrap reveal">
     <ul class="p-news">
       {% for n in news %}
-      <li{% if n.thumb %} class="has-img"{% endif %}><time>{{ n.date_display }}</time><div>{% if n.category %}<span class="chip-s{% if n.category|lower == 'open position' %} warm{% endif %} tag-s">{{ n.category }}</span>{% endif %}<h3>{{ n.title }}</h3><p>{{ n.text }}</p>{% if n.links %}<div class="links">{% for l in n.links %}<a class="h-more" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <b aria-hidden="true">›</b></a>{% endfor %}</div>{% endif %}</div>{% if n.thumb %}<img class="p-news-img" src="{{ n.thumb }}" alt="{{ n.alt or '' }}"{% if n.focus %} style="object-position:{{ n.focus }}"{% endif %} loading="lazy">{% endif %}</li>
+      <li{% if n.thumb %} class="has-img"{% endif %}><time>{{ n.date_display }}</time><div>{% if n.category %}<span class="chip-s{% if n.category|lower == 'open position' %} warm{% endif %} tag-s">{{ n.category }}</span>{% endif %}<h3>{{ n.title }}</h3>{% if n.text %}<p>{{ n.text }}</p>{% endif %}{% if n.links %}<div class="links">{% for l in n.links %}<a class="h-more" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <b aria-hidden="true">›</b></a>{% endfor %}</div>{% endif %}</div>{% if n.thumb %}<img class="p-news-img" src="{{ n.thumb }}" alt="{{ n.alt or '' }}"{% if n.focus %} style="object-position:{{ n.focus }}"{% endif %} loading="lazy">{% endif %}</li>
       {% endfor %}
     </ul>
   </div>

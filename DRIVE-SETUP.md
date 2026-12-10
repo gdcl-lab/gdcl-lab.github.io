@@ -1,0 +1,80 @@
+# One-time setup: photos and news from Google Drive / Google Sheets
+
+After this, lab members add news in a Google Sheet and photos in Google Drive folders, and the website picks them up
+automatically (every 6 hours, or immediately when you press "Run workflow"). Nobody needs GitHub for daily updates.
+Allow about 30 minutes for the setup.
+
+What you will create:
+
+| Thing | Name suggestion | Purpose |
+|---|---|---|
+| Drive folder | GDCL Life in the lab | Gallery photos and the "Life in the lab" strip |
+| Drive folder | GDCL News photos | Pictures used by news items |
+| Google Sheet | GDCL news | One row per news item, event or announcement |
+| Google API key | gdcl-website | Lets the website read the folders (read only) |
+| 4 GitHub secrets | | Store the IDs and the key |
+
+## Part A: Drive folders and the sheet
+
+1. In Google Drive create the folder **GDCL Life in the lab**. Right-click it, **Share**, set **General access** to
+   **Anyone with the link** with role **Viewer**. Add your lab members under "Add people" as **Editors**.
+2. Open the folder. In the browser address bar the folder ID is the long text after `folders/`, for example
+   `https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQr` gives the ID `1AbCdEfGhIjKlMnOpQr`. Write it down.
+3. Repeat steps 1 and 2 for a second folder, **GDCL News photos**.
+4. Create a new Google Sheet called **GDCL news**. Use **File > Import > Upload**, choose `news-sheet-template.csv`
+   from this repository, and select "Replace spreadsheet". It puts the column headings in row 1:
+   `Date, Category, Title, Text, Photo, Link label, Link URL, Highlight`.
+5. Select column A (Date), then **Format > Number > Plain text**, so dates stay exactly as typed (2027-02-14).
+6. **Share** the sheet the same way: General access **Anyone with the link, Viewer**, lab members as **Editors**.
+7. The sheet ID is the long text between `/d/` and `/edit` in its address. Write it down.
+
+Everything in these folders and the sheet can be seen by anyone who has the link, so only put material there that you
+want to be public.
+
+## Part B: a Google API key (read only)
+
+8. Go to https://console.cloud.google.com and sign in. Create a new project named **gdcl-website**.
+9. Open **APIs & Services > Library**, search for **Google Drive API**, and click **Enable**.
+10. Open **APIs & Services > Credentials > Create credentials > API key**. Copy the key.
+11. Click the new key, then under **API restrictions** choose **Restrict key**, tick **Google Drive API**, and save.
+    Leave "Application restrictions" as None (GitHub's computers have changing addresses).
+
+## Part C: tell GitHub (four secrets)
+
+12. In the repository open **Settings > Secrets and variables > Actions > New repository secret**. Create these four,
+    with exactly these names:
+
+| Name | Value |
+|---|---|
+| `DRIVE_API_KEY` | the API key from step 10 |
+| `DRIVE_LIFE_FOLDER_ID` | folder ID of "GDCL Life in the lab" |
+| `DRIVE_NEWS_FOLDER_ID` | folder ID of "GDCL News photos" |
+| `NEWS_SHEET_ID` | sheet ID of "GDCL news" |
+
+13. Open the **Actions** tab, click **Build and publish the website**, then **Run workflow**.
+14. When it finishes, open the run, then the step **Pull photos and news from Google Drive / Sheets**. The last line
+    should read like `Drive sync finished: 12 gallery photos, 8 news rows, 0 warnings.`
+
+Yellow warnings on the run page name any problem row or photo, for example a date that was not understood.
+
+## If something does not work
+
+| What you see | Meaning and fix |
+|---|---|
+| "Drive sync is not configured" | The secrets are missing or misspelled. Check step 12. |
+| "HTTP 403 ... has not been used in project" | Drive API is not enabled (step 9). Wait a few minutes after enabling. |
+| "HTTP 403 ... API key not valid" or "referer" | The key is wrong or restricted to the wrong API (steps 10, 11). |
+| "HTTP 404" for a folder | The folder ID is wrong, or the folder is not shared with Anyone with the link. |
+| "the sheet is not shared" | Share the sheet with Anyone with the link, Viewer (step 6). |
+| A photo is missing | iPhone HEIC photos may need converting to JPG. Check the yellow warnings. |
+| A news row is missing | The row had no title, or a date that was not understood. The warning names the row number. |
+
+## Good to know
+
+- If Google cannot be reached, the website keeps showing the last good copy; it does not break.
+- Photos are shrunk automatically. The gallery keeps the newest 60 photos from the Drive folder.
+- To switch the sync off, delete the four secrets. News in `data/news.yml` and photos in `images/` keep working.
+- GitHub pauses scheduled runs after 60 days without any activity in the repository. Any commit, or pressing "Run
+  workflow", restarts them.
+- The API key can only read what is shared publicly, and it is restricted to the Drive API. If it ever leaks, delete it
+  in Google Cloud and create a new one.

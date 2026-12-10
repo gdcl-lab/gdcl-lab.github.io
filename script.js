@@ -153,10 +153,10 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 (function(){
   const links = [...document.querySelectorAll('[data-gal] a')]; if(!links.length || !window.HTMLDialogElement) return;
   const dlg = document.createElement('dialog'); dlg.className = 'lb'; dlg.setAttribute('aria-label', 'Photo viewer');
-  dlg.innerHTML = '<button class="lb-x" type="button" aria-label="Close">&times;</button><button class="lb-p" type="button" aria-label="Previous photo">&lsaquo;</button><button class="lb-n" type="button" aria-label="Next photo">&rsaquo;</button><figure><img alt=""><figcaption></figcaption></figure>';
+  dlg.innerHTML = '<button class="lb-x" type="button" aria-label="Close">&times;</button><button class="lb-p" type="button" aria-label="Previous photo">&lsaquo;</button><button class="lb-n" type="button" aria-label="Next photo">&rsaquo;</button><figure><img alt=""><figcaption></figcaption><p class="lb-desc"></p></figure>';
   document.body.appendChild(dlg);
-  const img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption'); let i = 0;
-  function show(n){ i = (n + links.length) % links.length; img.src = links[i].href; img.alt = links[i].dataset.caption || ''; cap.textContent = links[i].dataset.caption || ''; }
+  const img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption'), desc = dlg.querySelector('.lb-desc'); let i = 0;
+  function show(n){ i = (n + links.length) % links.length; img.src = links[i].href; img.alt = links[i].dataset.caption || ''; cap.textContent = links[i].dataset.caption || ''; desc.textContent = links[i].dataset.desc || ''; }
   links.forEach((a, k) => a.addEventListener('click', e => { e.preventDefault(); show(k); dlg.showModal(); }));
   dlg.querySelector('.lb-x').addEventListener('click', () => dlg.close());
   dlg.querySelector('.lb-p').addEventListener('click', () => show(i - 1));

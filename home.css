@@ -194,3 +194,5 @@ dialog.lb button{position:fixed;top:50%;transform:translateY(-50%);width:46px;he
 dialog.lb button:hover{background:rgba(255,255,255,.3)}
 dialog.lb .lb-p{left:14px}dialog.lb .lb-n{right:14px}
 dialog.lb .lb-x{top:18px;right:18px;transform:none}
+dialog.lb .lb-desc{max-width:720px;margin:6px auto 0;text-align:center;font-size:.92rem;color:#cfe0f3}
+dialog.lb .lb-desc:empty{display:none}

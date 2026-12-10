@@ -52,6 +52,12 @@ It now appears on the **News page** and (because of `highlight: true`) in the **
 
 Dates can be `2027-02-14`, `2027-02` or `2027`. File names are case sensitive: `IMG_1.JPG` is not `img_1.jpg`.
 
+## News and photos from Google Drive and a Google Sheet
+
+Lab members can add news (one row per item in a Google Sheet) and photos (Drive folders) without GitHub. The one-time
+setup is in **DRIVE-SETUP.md**, and the instructions for lab members are in **CONTRIBUTOR-GUIDE.md**. Items from the
+sheet are merged with the ones in `data/news.yml`, so both ways work together.
+
 ## Real lab photos instead of the illustrations
 
 Upload the photo to `images/lab/`, then in `data/research.yml` remove the `#` in front of the `photo:` lines of that theme and put your file name:

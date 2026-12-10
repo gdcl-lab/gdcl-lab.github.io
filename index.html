@@ -79,7 +79,7 @@
       {% for n in highlights %}
       <figure class="h-slide{% if loop.first %} on{% endif %}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}">
         <img src="{{ n.photo or 'images/hero-grid.svg' }}" alt="{{ n.alt or '' }}"{% if n.focus %} style="object-position:{{ n.focus }}"{% endif %}{% if not loop.first %} loading="lazy"{% endif %}>
-        <figcaption><time>{{ n.date_display }}</time><h3>{{ n.title }}</h3><p>{{ n.text|truncate(220, False, '…') }}</p></figcaption>
+        <figcaption><time>{{ n.date_display }}</time><h3>{{ n.title }}</h3>{% if n.text %}<p>{{ n.text|truncate(220, False, '…') }}</p>{% endif %}</figcaption>
       </figure>
       {% endfor %}
       <button class="h-nav prev" type="button" aria-label="Previous slide">‹</button>
