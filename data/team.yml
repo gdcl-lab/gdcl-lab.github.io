@@ -47,7 +47,7 @@ pi:
     researchgate: https://www.researchgate.net/profile/Lokesh-Dewangan
     linkedin: https://www.linkedin.com/in/lokesh-kumar-dewangan-854a4169/
 groups:
-- title: Postdoctoral researchers
+- title: Postdoctoral Researchers
   style: cards
   people:
   - name: Nibha Rani
@@ -59,7 +59,7 @@ groups:
     scholar: https://scholar.google.com/citations?user=t5-OM8AAAAJ
     orcid: https://orcid.org/0000-0002-5568-138X
     researchgate: https://www.researchgate.net/profile/Nibha-Rani
-- title: PhD scholars
+- title: PhD Scholars
   style: cards
   people:
   - name: Aditya Pandey
