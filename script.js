@@ -1,44 +1,8 @@
 /* ======================================================================
-   Shared header and footer. Edit the menu or the footer HERE, once, and
-   every page updates.
+   Small helpers shared by every page. The menu and footer are built from
+   data/site.yml (see build.py), so there is nothing to edit here.
    ====================================================================== */
-const NAV = [
-  ['about.html', 'About'],
-  ['research.html', 'Research'],
-  ['publications.html', 'Publications'],
-  ['team.html', 'Team'],
-  ['news.html', 'News'],
-  ['join.html', 'Join Us'],
-  ['contact.html', 'Contact', 'cta']
-];
 (function(){
-  const page = (location.pathname.split('/').pop() || 'index.html');
-  const links = NAV.map(n => '<li><a href="'+n[0]+'"'+(n[2]?' class="cta'+(page===n[0]?' active':'')+'"':(page===n[0]?' class="active"':''))+'>'+n[1]+'</a></li>').join('');
-  const h = document.getElementById('site-header');
-  if(h) h.innerHTML =
-    '<div class="wrap nav">' +
-      '<a class="brand" href="index.html"><img src="images/logo-horizontal.jpg" alt="GDCL - Grid Dynamics and Computation Laboratory"></a>' +
-      '<button class="burger" aria-label="Menu" onclick="document.getElementById(\'menu\').classList.toggle(\'open\')">&#9776;</button>' +
-      '<nav><ul id="menu">' + links + '</ul></nav>' +
-    '</div>';
-  const f = document.getElementById('site-footer');
-  if(f) f.innerHTML =
-    '<div class="wrap">' +
-      '<div class="foot">' +
-        '<div class="foot-brand">' +
-          '<a class="flogo" href="index.html"><img src="images/logo-horizontal.jpg" alt="GDCL - Grid Dynamics and Computation Laboratory"></a>' +
-          '<p><b style="color:#fff">Grid Dynamics and Computation Laboratory</b><br>Dept. of Electrical Engineering<br>Indian Institute of Technology Indore<br>Simrol, Indore, Madhya Pradesh, India 453552</p>' +
-          '<p><a href="mailto:powerdyn101@gmail.com">powerdyn101@gmail.com</a><br><a href="mailto:lokesh@iiti.ac.in">lokesh@iiti.ac.in</a></p>' +
-          '<p><a href="https://maps.app.goo.gl/4NGoZbb5AfSsnvuN9" target="_blank" rel="noopener">Open in Google Maps</a></p>' +
-        '</div>' +
-        '<div class="foot-links">' +
-          '<div><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a></div>' +
-          '<div><h4>Connect</h4><a href="team.html">Team</a><a href="news.html">News</a><a href="join.html">Join Us</a><a href="contact.html">Contact</a></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="copy">&copy; <span id="yr"></span> Grid Dynamics and Computation Laboratory, IIT Indore.</div>' +
-    '</div>';
-  const yr = document.getElementById('yr'); if(yr) yr.textContent = new Date().getFullYear();
   const menu = document.getElementById('menu'); if(menu) menu.addEventListener('click', () => menu.classList.remove('open'));
 })();
 
@@ -183,4 +147,20 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   if(reduce){ place(0); return; }
   const t0 = performance.now();
   (function loop(now){ place((now - t0) / 1000); requestAnimationFrame(loop); })(t0);
+})();
+
+/* ---------- photo gallery: click a photo to enlarge it ---------- */
+(function(){
+  const links = [...document.querySelectorAll('[data-gal] a')]; if(!links.length || !window.HTMLDialogElement) return;
+  const dlg = document.createElement('dialog'); dlg.className = 'lb'; dlg.setAttribute('aria-label', 'Photo viewer');
+  dlg.innerHTML = '<button class="lb-x" type="button" aria-label="Close">&times;</button><button class="lb-p" type="button" aria-label="Previous photo">&lsaquo;</button><button class="lb-n" type="button" aria-label="Next photo">&rsaquo;</button><figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(dlg);
+  const img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption'); let i = 0;
+  function show(n){ i = (n + links.length) % links.length; img.src = links[i].href; img.alt = links[i].dataset.caption || ''; cap.textContent = links[i].dataset.caption || ''; }
+  links.forEach((a, k) => a.addEventListener('click', e => { e.preventDefault(); show(k); dlg.showModal(); }));
+  dlg.querySelector('.lb-x').addEventListener('click', () => dlg.close());
+  dlg.querySelector('.lb-p').addEventListener('click', () => show(i - 1));
+  dlg.querySelector('.lb-n').addEventListener('click', () => show(i + 1));
+  dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') show(i - 1); if(e.key === 'ArrowRight') show(i + 1); });
 })();

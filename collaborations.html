@@ -1,0 +1,51 @@
+{% extends "_includes/base.html" %}
+{% import "_includes/macros.html" as m with context %}
+{% set title = "Collaborations" %}
+{% set description = "Collaborations of the Grid Dynamics and Computation Laboratory with Indian institutes, international universities, industry and funding agencies." %}
+
+{% block content %}
+{{ m.page_hero("images/network.svg", "50% 50%", "Collaborations", "Collaborations and funding", "Partners in India and abroad, and the agencies and companies that support our research.") }}
+
+<section class="h-statement">
+  <div class="wrap h-statement-grid reveal">
+    <h2 class="h-big">Grid problems are bigger than any one lab.</h2>
+    <div>
+      <p>Our work on converter-dominated power systems is done together with universities, research institutes and industry. These partnerships bring joint projects, shared supervision, student exchanges and access to expertise and facilities that no single group has.</p>
+      <a class="h-more" href="contact.html">Propose a collaboration <b aria-hidden="true">›</b></a>
+    </div>
+  </div>
+</section>
+
+{# Groups and partners come from data/collaborations.yml #}
+{% for g in collaborations.groups %}
+<section class="{% if loop.index is even %}alt {% endif %}p-sec">
+  <div class="wrap reveal">
+    <h2>{{ g.title }}</h2>
+    {% if g.intro %}<p class="lead">{{ g.intro }}</p>{% endif %}
+    <div class="p-collabs">
+      {% for p in g.partners %}
+      <article class="p-collab">
+        {% if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }} logo" loading="lazy">{% endif %}
+        <h3>{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+        {% if p.place %}<div class="place">{{ p.place }}</div>{% endif %}
+        {% if p.note %}<p>{{ p.note }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="h-ask">
+  <div class="wrap h-ask-grid reveal">
+    <div>
+      <h2>Interested in working together?</h2>
+      <p class="lead">We welcome new partners for joint projects, student exchanges, research visits and industry collaborations. Write to <a href="mailto:{{ site.main_email }}">{{ site.main_email }}</a>.</p>
+    </div>
+    <div class="h-ask-btns">
+      <a class="btn primary" href="{{ site.contact_form }}" target="_blank" rel="noopener">Contact us</a>
+      <a class="btn outline" href="research.html">Our research</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{# Small reusable pieces. Pages import these; you normally never edit this file. #}
+
+{% macro eqs() %}<div class="h-eqs" aria-hidden="true"><span class="eq">P<sub>e</sub> = P<sub>max</sub> sin δ</span><span class="eq">λ = σ ± jω</span><span class="eq">ẋ = Ax + Bu</span><span class="eq">det(λI − A) = 0</span><span class="eq">I = YV</span><span class="eq">ζ = −σ/|λ|</span><span class="eq">S = P + jQ</span></div>{% endmacro %}
+
+{% macro page_hero(img, pos, crumb, heading, sub) %}
+<section class="p-hero">
+  <img src="{{ img }}" alt="" style="object-position:{{ pos }}">
+  {{ eqs() }}
+  <div class="wrap">
+    <div class="p-crumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span>{{ crumb }}</span></div>
+    <h1>{{ heading }}</h1>
+    <p>{{ sub }}</p>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro join_band(site, extra_class='') %}
+<section class="h-join {{ extra_class }}">
+  <div class="wrap h-join-inner reveal">
+    <div>
+      <h3>Join the lab</h3>
+      <p>PhD, MS and M.Tech positions, project roles (JRF, Project Associate), B.Tech projects and summer internships.</p>
+    </div>
+    <a class="btn primary" href="{{ site.join_form }}" target="_blank" rel="noopener">Submit your CV</a>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro ask_band(site) %}
+<section class="h-ask">
+  <div class="wrap h-ask-grid reveal">
+    <div>
+      <h2>Questions about our research?</h2>
+      <p class="lead">Collaborations, student enquiries and visits are welcome. Write to <a href="mailto:{{ site.main_email }}">{{ site.main_email }}</a> or use the contact form.</p>
+    </div>
+    <div class="h-ask-btns">
+      <a class="btn primary" href="{{ site.contact_form }}" target="_blank" rel="noopener">Contact us</a>
+      <a class="btn outline" href="contact.html">Address and map</a>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{# Theme / block picture: a real photo if one is set, otherwise the illustration. #}
+{% macro pic(t, decorative=false, eager=false) -%}
+{%- if t.photo -%}
+<img src="{{ t.photo }}" alt="{{ '' if decorative else (t.photo_alt or '') }}"{% if t.focus %} style="object-position:{{ t.focus }}"{% endif %}{% if not eager %} loading="lazy"{% endif %}>
+{%- else -%}
+<img src="{{ t.illustration }}" alt="{{ '' if decorative else (t.illustration_alt or '') }}"{% if not eager %} loading="lazy"{% endif %}>
+{%- endif -%}
+{%- endmacro %}
+
+{# Round avatar: the photo if there is one, otherwise initials. #}
+{% macro avatar(p) -%}
+<div class="ava"{% if not p.photo %} aria-hidden="true"{% endif %}>{% if p.photo %}<img src="{{ p.photo }}" alt="{{ p.name }}"{% if p.focus %} style="object-position:{{ p.focus }}"{% endif %} loading="lazy">{% else %}{{ p.initials }}{% endif %}</div>
+{%- endmacro %}
+
+{% macro profile_links(p, cls='p-links') -%}
+{%- if p.profile_links -%}
+<div class="{{ cls }}">{% for l in p.profile_links %}<a href="{{ l.url }}"{% if not l.url.startswith('mailto:') %} target="_blank" rel="noopener"{% endif %}>{{ l.label }}</a>{% endfor %}</div>
+{%- endif -%}
+{%- endmacro %}
+
+{# One photo in a gallery grid; clicking opens the enlarged view (script.js). #}
+{% macro gal_item(ph) -%}
+<a href="{{ ph.photo }}" data-caption="{{ ph.caption or '' }}"><img src="{{ ph.photo }}" alt="{{ ph.caption or '' }}"{% if ph.focus %} style="object-position:{{ ph.focus }}"{% endif %} loading="lazy">{% if ph.caption %}<span>{{ ph.caption }}</span>{% endif %}</a>
+{%- endmacro %}

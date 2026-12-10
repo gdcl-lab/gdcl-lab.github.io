@@ -164,3 +164,33 @@
 
 .h-events{padding-top:20px}
 .h-join{padding-bottom:0}
+
+/* Collaborations strip (home) */
+.h-partners{padding:84px 0}
+.h-partners .lead{margin-bottom:26px}
+.h-pgroup{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start;padding:16px 0;border-top:1px solid #d6e2ee}
+.h-pgroup h3{font-size:.95rem;color:var(--green);text-transform:uppercase;letter-spacing:.08em;padding-top:6px}
+.h-chips{display:flex;flex-wrap:wrap;gap:8px}
+.h-chips span,.h-chips a{background:var(--bg);color:var(--navy);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600}
+.h-chips a:hover{background:var(--blue);color:#fff;text-decoration:none}
+@media(max-width:700px){.h-pgroup{grid-template-columns:1fr;gap:6px}}
+
+/* Photo gallery (home strip and Gallery page) */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal a{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--navy);box-shadow:0 8px 22px rgba(18,41,74,.12)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal a:hover img{transform:scale(1.05)}
+.gal a span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;color:#fff;font-size:.88rem;line-height:1.35;background:linear-gradient(0deg,rgba(7,20,40,.85),rgba(7,20,40,0))}
+.h-life{padding:84px 0}
+.h-life .lead{margin-bottom:26px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr);gap:10px}.gal a span{font-size:.75rem;padding:24px 8px 8px}}
+@media(prefers-reduced-motion:reduce){.gal img{transition:none}}
+dialog.lb{margin:auto;border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible;color:#fff}
+dialog.lb::backdrop{background:rgba(7,20,40,.88)}
+dialog.lb img{max-width:94vw;max-height:80vh;border-radius:12px;display:block;margin:0 auto}
+dialog.lb figcaption{text-align:center;margin-top:12px;font-size:1rem}
+dialog.lb button{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1.6rem;cursor:pointer}
+dialog.lb button:hover{background:rgba(255,255,255,.3)}
+dialog.lb .lb-p{left:14px}dialog.lb .lb-n{right:14px}
+dialog.lb .lb-x{top:18px;right:18px;transform:none}

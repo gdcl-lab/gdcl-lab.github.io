@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.title }}, {{ site.institute }}</title>
+<meta name="description" content="{{ description }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% if title %}{{ title }} | {% endif %}{{ site.title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ site.url }}/images/logo.png">
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+{% if not is_home %}<link rel="stylesheet" href="pages.css">{% endif %}
+</head>
+<body{% if is_home %} class="home"{% endif %}>
+
+<header id="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="images/logo-horizontal.jpg" alt="GDCL - {{ site.title }}"></a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <nav><ul id="menu">
+      {%- for n in site.nav %}
+      <li><a href="{{ n.href }}"{% if n.cta or current == n.href %} class="{% if n.cta %}cta{% endif %}{% if current == n.href %}{% if n.cta %} {% endif %}active{% endif %}"{% endif %}>{{ n.label }}</a></li>
+      {%- endfor %}
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer id="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="flogo" href="index.html"><img src="images/logo-horizontal.jpg" alt="GDCL - {{ site.title }}"></a>
+        <p><b style="color:#fff">{{ site.address[0] }}</b>{% for line in site.address[1:] %}<br>{{ line }}{% endfor %}</p>
+        <p>{% for e in site.emails %}<a href="mailto:{{ e }}">{{ e }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+        <p><a href="{{ site.map_link }}" target="_blank" rel="noopener">Open in Google Maps</a></p>
+      </div>
+      <div class="foot-links">
+        <div><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="collaborations.html">Collaborations</a></div>
+        <div><h4>Connect</h4><a href="team.html">Team</a><a href="news.html">News</a>{% if gallery.photos %}<a href="gallery.html">Gallery</a>{% endif %}<a href="join.html">Join Us</a><a href="contact.html">Contact</a></div>
+      </div>
+    </div>
+    <div class="copy">&copy; <span id="yr">{{ year }}</span> {{ site.title }}, {{ site.institute }}.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,56 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact | Grid Dynamics and Computation Laboratory, IIT Indore</title>
-<meta name="description" content="Contact the Grid Dynamics and Computation Laboratory, Department of Electrical Engineering, IIT Indore.">
-<link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="pages.css">
-</head>
-<body>
+{% extends "_includes/base.html" %}
+{% import "_includes/macros.html" as m with context %}
+{% set title = "Contact" %}
+{% set description = "Contact the Grid Dynamics and Computation Laboratory, Department of Electrical Engineering, IIT Indore." %}
 
-<header id="site-header"></header>
-
-<main>
-<section class="p-hero">
-  <img src="images/hero-grid.svg" alt="" style="object-position:90% 60%">
-  <div class="h-eqs" aria-hidden="true"><span class="eq">P<sub>e</sub> = P<sub>max</sub> sin δ</span><span class="eq">λ = σ ± jω</span><span class="eq">ẋ = Ax + Bu</span><span class="eq">det(λI − A) = 0</span><span class="eq">I = YV</span><span class="eq">ζ = −σ/|λ|</span><span class="eq">S = P + jQ</span></div>
-  <div class="wrap">
-    <div class="p-crumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span>Contact</span></div>
-    <h1>Get in touch</h1>
-    <p>Questions, collaborations and visits are welcome.</p>
-  </div>
-</section>
+{% block content %}
+{{ m.page_hero("images/hero-grid.svg", "90% 60%", "Contact", "Get in touch", "Questions, collaborations and visits are welcome.") }}
 
 <section class="p-sec">
   <div class="wrap p-contact reveal">
     <div>
       <h2>Contact details</h2>
       <ul class="p-clist" style="margin-top:22px">
-        <li><b>Email</b><a href="mailto:powerdyn101@gmail.com">powerdyn101@gmail.com</a><br><a href="mailto:lokesh@iiti.ac.in">lokesh@iiti.ac.in</a></li>
-        <li><b>Address</b>Grid Dynamics and Computation Laboratory<br>Dept. of Electrical Engineering<br>Indian Institute of Technology Indore<br>Simrol, Indore, Madhya Pradesh, India 453552<br><a class="h-more" href="https://maps.app.goo.gl/4NGoZbb5AfSsnvuN9" target="_blank" rel="noopener">Open in Google Maps <b aria-hidden="true">›</b></a></li>
-        <li><b>Profiles</b><a href="https://scholar.google.co.in/citations?user=wXwfi3kAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Lokesh-Dewangan" target="_blank" rel="noopener">ResearchGate</a> · <a href="https://www.linkedin.com/in/lokesh-kumar-dewangan-854a4169/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><b>Applying to join the lab?</b>Please use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeubSmCvU0OahdhebVljgupJyZ5eQfEjfkGy8SmHtwso7TkWA/viewform?usp=dialog" target="_blank" rel="noopener">CV submission form</a> and see <a href="join.html">Join Us</a>.</li>
+        <li><b>Email</b>{% for e in site.emails %}<a href="mailto:{{ e }}">{{ e }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</li>
+        <li><b>Address</b>{% for line in site.address %}{{ line }}<br>{% endfor %}<a class="h-more" href="{{ site.map_link }}" target="_blank" rel="noopener">Open in Google Maps <b aria-hidden="true">›</b></a></li>
+        <li><b>Profiles</b>{% for l in team.pi.profile_links if l.label != 'CV' %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</li>
+        <li><b>Applying to join the lab?</b>Please use the <a href="{{ site.join_form }}" target="_blank" rel="noopener">CV submission form</a> and see <a href="join.html">Join Us</a>.</li>
       </ul>
     </div>
     <div class="p-formcard">
       <h2 style="font-size:1.4rem">General information and collaborations</h2>
-      <p style="color:var(--muted);margin-bottom:14px;font-size:.95rem">Fill in the form below, or <a href="https://docs.google.com/forms/d/e/1FAIpQLSfERuCvrAT9KfMFXqS3rf31dA7aDRgN2YZx3nTAeigzly0vkQ/viewform?usp=dialog" target="_blank" rel="noopener">open it in a new tab</a>.</p>
-      <iframe class="formframe" title="Contact form" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSfERuCvrAT9KfMFXqS3rf31dA7aDRgN2YZx3nTAeigzly0vkQ/viewform?embedded=true">Loading form...</iframe>
+      <p style="color:var(--muted);margin-bottom:14px;font-size:.95rem">Fill in the form below, or <a href="{{ site.contact_form }}" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+      <iframe class="formframe" title="Contact form" loading="lazy" src="{{ site.contact_form_embed }}">Loading form...</iframe>
     </div>
   </div>
   <div class="wrap reveal">
-    <iframe class="map" title="Map of IIT Indore" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=Indian+Institute+of+Technology+Indore,+Simrol,+Madhya+Pradesh+453552&output=embed"></iframe>
+    <iframe class="map" title="Map of IIT Indore" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="{{ site.map_embed }}"></iframe>
   </div>
 </section>
-
-</main>
-
-<footer id="site-footer"></footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+{% endblock %}

@@ -1,0 +1,54 @@
+# RESEARCH THEMES  (used on the Research page AND as the picture tiles on the home page)
+#
+# To use a real photo of your lab instead of the illustration:
+#   1. Upload the photo to the images/lab folder on GitHub (any size, phone photos are fine).
+#   2. Add the line   photo: images/lab/your-file-name.jpg   to the theme below.
+# If a theme has no `photo` line, its illustration is used.
+
+themes:
+  - eyebrow: HVDC grids
+    title: HVDC grids and hybrid AC/DC systems
+    eq: "P<sub>dc</sub> = V<sub>dc</sub> · I<sub>dc</sub>"
+    eq_short: "P<sub>dc</sub> = V<sub>dc</sub> · I<sub>dc</sub>"
+    text: Modelling, dynamics and control of HVDC grids and hybrid AC/DC systems, including HVDC grid overlays that relieve congestion in existing networks.
+    illustration: images/hvdc.svg
+    illustration_alt: Illustration of HVDC transmission towers
+    # photo: images/lab/hvdc-setup.jpg
+    # photo_alt: Describe the photo here
+    # focus: "50% 50%"
+
+  - eyebrow: Converters
+    title: Modular multilevel converters (MMC)
+    eq: "v<sub>u</sub> + v<sub>l</sub> ≈ V<sub>dc</sub>"
+    eq_short: "v<sub>u</sub> + v<sub>l</sub> ≈ V<sub>dc</sub>"
+    text: Design and implementation of MMCs, robust controller design, operation in unbalanced and weak AC systems, and laboratory-scale prototypes.
+    illustration: images/mmc.svg
+    illustration_alt: Illustration of MMC valve stacks
+    # photo: images/lab/mmc-prototype.jpg
+    # photo_alt: Laboratory-scale MMC prototype
+
+  - eyebrow: Stability
+    title: Converter interaction and stability
+    eq: "λ = σ ± jω,&nbsp; ζ = −σ/|λ|"
+    eq_short: "λ = σ ± jω"
+    text: Eigenvalue-based and frequency-domain methods to identify interactions and stability margins among converters, including multi-vendor and black-box systems.
+    illustration: images/stability.svg
+    illustration_alt: Illustration of eigenvalues on the complex plane
+    # photo: images/lab/stability-analysis.jpg
+
+  - eyebrow: Computation
+    title: Wide-area simulation and computation
+    eq: "ẋ = Ax + Bu,&nbsp; y = Cx + Du"
+    eq_short: "ẋ = Ax + Bu"
+    text: Scalable analysis tools and simulation frameworks for large converter-dominated networks, including grey-box and black-box converter modelling.
+    illustration: images/network.svg
+    illustration_alt: Illustration of a large power network with an HVDC overlay
+    # photo: images/lab/real-time-simulator.jpg
+
+interests:
+  - Design and implementation of modular multilevel converters (MMC)
+  - Converter interaction and stability analysis
+  - Modeling, dynamics and control of hybrid AC/DC systems
+  - Overlay of the HVDC grid
+  - MMC interconnection to unbalanced and weak systems
+  - Robust controller design for MMC

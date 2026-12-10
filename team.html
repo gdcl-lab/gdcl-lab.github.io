@@ -1,115 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team | Grid Dynamics and Computation Laboratory, IIT Indore</title>
-<meta name="description" content="Principal investigator, researchers and students of the Grid Dynamics and Computation Laboratory.">
-<link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="pages.css">
-</head>
-<body>
+{% extends "_includes/base.html" %}
+{% import "_includes/macros.html" as m with context %}
+{% set title = "Team" %}
+{% set description = "Principal investigator, researchers and students of the Grid Dynamics and Computation Laboratory." %}
 
-<header id="site-header"></header>
-
-<main>
-<section class="p-hero">
-  <img src="images/people.svg" alt="" style="object-position:50% 50%">
-  <div class="h-eqs" aria-hidden="true"><span class="eq">P<sub>e</sub> = P<sub>max</sub> sin δ</span><span class="eq">λ = σ ± jω</span><span class="eq">ẋ = Ax + Bu</span><span class="eq">det(λI − A) = 0</span><span class="eq">I = YV</span><span class="eq">ζ = −σ/|λ|</span><span class="eq">S = P + jQ</span></div>
-  <div class="wrap">
-    <div class="p-crumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span>Team</span></div>
-    <h1>Our people</h1>
-    <p>The researchers and students of the lab, and the students who have worked with us.</p>
-  </div>
-</section>
+{% block content %}
+{{ m.page_hero("images/people.svg", "50% 50%", "Team", "Our people", "The researchers and students of the lab, and the students who have worked with us.") }}
 
 <section class="alt p-sec" id="team">
   <div class="wrap reveal">
+    {% set pi = team.pi %}
     <div class="p-pi">
-      <div class="ava" aria-hidden="true">LD</div>
+      {{ m.avatar(pi) }}
       <div>
         <div class="eyebrow">Principal Investigator</div>
-        <h2>Dr. Lokesh Kumar Dewangan</h2>
-        <div class="role">Assistant Professor, Department of Electrical Engineering, IIT Indore</div>
-        <p style="color:var(--muted);margin-bottom:14px">Research on the control and dynamics of converter-infeed power systems. Motivated undergraduate and postgraduate students interested in this area are welcome to email their CV.</p>
+        <h2>{{ pi.name }}</h2>
+        <div class="role">{{ pi.role }}</div>
+        <p style="color:var(--muted);margin-bottom:14px">{{ pi.bio }}</p>
         <div>
-          <span class="pill">Multilevel converters (MMC)</span><span class="pill">Converter interaction and stability</span><span class="pill">Hybrid AC/DC systems</span><span class="pill">HVDC grid overlay</span><span class="pill">MMC in unbalanced and weak systems</span><span class="pill">Robust MMC control</span>
+          {% for t in pi.tags %}<span class="pill">{{ t }}</span>{% endfor %}
         </div>
         <div class="cols">
           <div><h4>Education</h4><ul>
-            <li>Ph.D., Electrical Engineering, IIT Bombay (2021)</li>
-            <li>M.Tech., Electrical Engineering, IIT Roorkee (2014)</li>
-            <li>B.E., Electrical and Electronics Engineering, CSVTU Bhilai (2012)</li></ul></div>
+            {% for e in pi.education %}<li>{{ e }}</li>
+            {% endfor %}</ul></div>
           <div><h4>Experience</h4><ul>
-            <li>Assistant Professor, IIT Indore (Dec 2023 - present)</li>
-            <li>Post-doc, KU Leuven, Belgium (2022-2023)</li>
-            <li>Post-doc, Ecole Centrale de Nantes, France (2021-2022)</li>
-            <li>Post-doc, IIT Bombay (2021)</li>
-            <li>Lecturer, RGUKT Basar (2014-2015)</li></ul></div>
+            {% for e in pi.experience %}<li>{{ e }}</li>
+            {% endfor %}</ul></div>
         </div>
-        <div class="plinks"><a href="https://indianinstituteoftechindore-my.sharepoint.com/:b:/g/personal/lokesh_iiti_ac_in/IQBvGZTJr4P_RLuPF59myPk6AbjSD-F1Nb3Juj80oV_O0eA?e=WfQrUM" target="_blank" rel="noopener">CV</a><a href="https://scholar.google.co.in/citations?user=wXwfi3kAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.researchgate.net/profile/Lokesh-Dewangan" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.linkedin.com/in/lokesh-kumar-dewangan-854a4169/" target="_blank" rel="noopener">LinkedIn</a></div>
+        {{ m.profile_links(pi, 'plinks') }}
       </div>
     </div>
 
-    <div class="p-grp"><h2>Postdoctoral researcher and PhD scholars</h2></div>
+    {% for g in team.groups if g.style == 'cards' and g.people %}
+    <div class="p-grp"><h2>{{ g.title }}</h2></div>
     <div class="p-people">
-      <article class="p-person"><div class="ava">NR</div><h3>Nibha Rani</h3><div class="role">Post-Doctoral Researcher · 2025-2027</div><p>Wide-area simulation frameworks for renewable energy and HVDC dynamic behaviour</p><p class="note">Sponsored by GRID-INDIA and IIT Bombay</p></article>
-      <article class="p-person"><div class="ava">AP</div><h3>Aditya Pandey</h3><div class="role">PhD Scholar · 2024-2029</div><p>Stability and interaction of multi-vendor converters in converter-infeed power systems</p></article>
-      <article class="p-person"><div class="ava">AK</div><h3>Amit Kumar</h3><div class="role">PhD Scholar · 2026-2031</div><p>Modelling and stability analysis of large converter-dominated networks</p></article>
-      <article class="p-person"><div class="ava">S</div><h3>Sanjeev</h3><div class="role">PhD Scholar · 2026-2031</div><p>Laboratory-scale prototype of a modular multilevel converter (MMC)</p></article>
-      <article class="p-person"><div class="ava">MT</div><h3>Minyahil Tanashu</h3><div class="role">Joint PhD Scholar</div><p class="note">Joint programme: IIT Indore and MIT Ethiopia. Co-supervisor: Dr. Sharad Kumar Singh</p></article>
-      <article class="p-person"><div class="ava">TG</div><h3>Tedo Gera</h3><div class="role">Joint PhD Scholar</div><p class="note">Joint programme: IIT Indore and MIT Ethiopia. Supervisor: Dr. Sharad Kumar Singh</p></article>
+      {% for p in g.people %}
+      <article class="p-person">{{ m.avatar(p) }}<h3>{{ p.name }}</h3><div class="role">{{ p.role }}</div>{% if p.topic %}<p>{{ p.topic }}</p>{% endif %}{% if p.note %}<p class="note">{{ p.note }}</p>{% endif %}{{ m.profile_links(p) }}</article>
+      {% endfor %}
     </div>
-
-    <div class="p-grp"><h2>MS and M.Tech students</h2></div>
-    <div class="p-people">
-      <article class="p-person"><div class="ava">MJ</div><h3>Maha Janani</h3><div class="role">MS Scholar · 2025-2027</div><p>Wide-area simulation frameworks for renewable energy and HVDC dynamic behaviour</p></article>
-      <article class="p-person"><div class="ava">ST</div><h3>Shailja Thakur</h3><div class="role">M.Tech Student · 2025-2027</div><p>Curve-fitted frequency-dependent model of a two-level converter connected to the grid</p></article>
-      <article class="p-person"><div class="ava">AG</div><h3>Aditya Garg</h3><div class="role">M.Tech Student · 2025-2027</div><p>Laboratory-scale MMC prototype</p></article>
-    </div>
+    {% endfor %}
   </div>
 </section>
 
 <section class="p-sec">
   <div class="wrap reveal">
-    <div class="p-grp" style="margin-top:0"><h2>B.Tech project students</h2><span>Current and past</span></div>
+    {% for g in team.groups if g.style == 'list' and g.people %}
+    <div class="p-grp"{% if loop.first %} style="margin-top:0"{% endif %}><h2>{{ g.title }}</h2>{% if g.subtitle %}<span>{{ g.subtitle }}</span>{% endif %}</div>
     <ul class="p-plain">
-      <li><b>Tanish Kamal</b><time>2026</time><span>Frequency-scanning-based stability assessment tool for converter-infeed power systems</span></li>
-      <li><b>Pradeep Swami</b><time>2026</time><span>Laboratory-scale MMC prototype</span></li>
-      <li><b>Daksh Chandel</b><time>2026</time><span>Digital system power analysis, from RTL to place-and-route</span></li>
-      <li><b>Yash Baghel</b><time>2025</time><span>Grey-box modelling of converter-interfaced power systems</span></li>
-      <li><b>Aman</b><time>2025</time><span>Grey-box modelling of converter-interfaced power systems</span></li>
-      <li><b>Maloth Karthikeya</b><time>2025</time><span>Primary and secondary controller design for hybrid multi-terminal HVDC systems</span></li>
-      <li><b>Jash Faladu</b><time>2024</time><span>Converter modelling for high-frequency applications using a black-box approach</span></li>
-      <li><b>Abhinn Tari</b><time>2024</time><span>Power system monitoring using drones</span></li>
+      {% for p in g.people %}
+      <li><b>{{ p.name }}</b><time>{{ p.year }}</time><span>{{ p.detail }}</span></li>
+      {% endfor %}
     </ul>
-    <div class="p-grp"><h2>Interns</h2><span>Current and past</span></div>
-    <ul class="p-plain">
-      <li><b>Kajal Sahu</b><time>2026</time><span>Govt. J. Yoganandam Chhattisgarh College, Raipur</span></li>
-      <li><b>Alok Kumar</b><time>2025</time><span>IIEST Shibpur</span></li>
-      <li><b>Sandeep Srinivasan</b><time>2025</time><span>NIT Trichy</span></li>
-      <li><b>Aryan Prajapati</b><time>2025</time><span>MANIT Bhopal</span></li>
-      <li><b>Ankita Kumari</b><time>2024</time><span>IIT (ISM) Dhanbad</span></li>
-      <li><b>Isha Shree</b><time>2024</time><span>MNIT Jaipur</span></li>
-    </ul>
+    {% endfor %}
   </div>
 </section>
-<section class="h-join p-sec tight">
-  <div class="wrap h-join-inner reveal">
-    <div>
-      <h3>Join the lab</h3>
-      <p>PhD, MS and M.Tech positions, project roles (JRF, Project Associate), B.Tech projects and summer internships.</p>
-    </div>
-    <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeubSmCvU0OahdhebVljgupJyZ5eQfEjfkGy8SmHtwso7TkWA/viewform?usp=dialog" target="_blank" rel="noopener">Submit your CV</a>
-  </div>
-</section>
+{{ m.join_band(site, "p-sec tight") }}
 <div style="height:84px"></div>
-</main>
-
-<footer id="site-footer"></footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+{% endblock %}

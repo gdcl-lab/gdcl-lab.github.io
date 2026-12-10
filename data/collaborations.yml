@@ -1,0 +1,68 @@
+# COLLABORATIONS AND FUNDING  (used on the Collaborations page and the home-page strip)
+#
+# To add a partner, copy one block into the right group and edit it. Only `name` is required.
+#
+#       - name: Name of the institute or company
+#         place: City, Country          # optional
+#         note: One line on what you do together (project, joint PhD, student exchange, ...)   # optional
+#         url: https://www.example.org  # optional: makes the name a link
+#         logo: images/partners/example.png   # optional: upload the logo to images/partners/ (used only if you have permission)
+#
+# Add a whole new group by copying a block that starts with "- title:".
+
+groups:
+  - title: Indian institutes
+    intro: Joint projects, shared supervision and co-authored research with leading Indian institutions.
+    partners:
+      - name: IIT Bombay
+        place: Mumbai, India
+        note: Wide-area simulation project sponsored by GRID-INDIA, with IISc and IIT Roorkee.
+      - name: IISc Bangalore
+        place: Bengaluru, India
+        note: Wide-area simulation project sponsored by GRID-INDIA.
+      - name: IIT Roorkee
+        place: Roorkee, India
+        note: Wide-area simulation project sponsored by GRID-INDIA.
+      - name: NIT Kurukshetra
+        place: Kurukshetra, India
+        note: Project with a Junior Research Fellow position sponsored by ANRF.
+      # - name: Add another Indian institute here
+
+  - title: International universities
+    intro: Student exchanges, joint degrees and research visits with partners abroad.
+    partners:
+      - name: KU Leuven
+        place: Leuven, Belgium
+        note: Semester exchange fellowship for IIT Indore students and joint research on converter interaction and stability.
+      - name: University of Toulouse
+        place: Toulouse, France
+        note: Doctoral research position sponsored by NUTTeO.
+      - name: École Centrale de Nantes
+        place: Nantes, France
+        note: Research collaboration on converter control and interaction in power systems.
+      - name: MIT Ethiopia
+        place: Ethiopia
+        note: Joint PhD programme with IIT Indore.
+      # - name: Add another university here
+
+  - title: Industry and funding agencies
+    intro: Sponsors and industry partners who support our projects, positions and internships.
+    partners:
+      - name: GRID-INDIA
+        place: India
+        note: Sponsor of the wide-area simulation project for renewable energy and HVDC systems.
+      - name: ANRF
+        place: India
+        note: Sponsor of a Junior Research Fellow position.
+      - name: NUTTeO
+        note: Sponsor of a doctoral research position with the University of Toulouse.
+      - name: RTE
+        place: France
+        note: Commissioned a study on bipolar HVDC connections in grid-forming mode.
+      - name: ENGIE Laborelec
+        place: Belgium
+        note: HVDC R&D collaboration on modular multilevel converter modelling.
+      - name: Hitachi Energy
+        place: Bengaluru, India
+        note: Industry internship for an M.Tech student of the lab.
+      # - name: Add another sponsor or company here

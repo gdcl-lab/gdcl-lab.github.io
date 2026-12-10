@@ -1,55 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>News | Grid Dynamics and Computation Laboratory, IIT Indore</title>
-<meta name="description" content="News, announcements and open positions at the Grid Dynamics and Computation Laboratory.">
-<link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="pages.css">
-</head>
-<body>
+{% extends "_includes/base.html" %}
+{% import "_includes/macros.html" as m with context %}
+{% set title = "News" %}
+{% set description = "News, announcements and open positions at the Grid Dynamics and Computation Laboratory." %}
 
-<header id="site-header"></header>
-
-<main>
-<section class="p-hero">
-  <img src="images/hvdc.svg" alt="" style="object-position:50% 40%">
-  <div class="h-eqs" aria-hidden="true"><span class="eq">P<sub>e</sub> = P<sub>max</sub> sin δ</span><span class="eq">λ = σ ± jω</span><span class="eq">ẋ = Ax + Bu</span><span class="eq">det(λI − A) = 0</span><span class="eq">I = YV</span><span class="eq">ζ = −σ/|λ|</span><span class="eq">S = P + jQ</span></div>
-  <div class="wrap">
-    <div class="p-crumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span>News</span></div>
-    <h1>News and announcements</h1>
-    <p>Achievements, open positions and updates from the lab.</p>
-  </div>
-</section>
+{% block content %}
+{{ m.page_hero("images/hvdc.svg", "50% 40%", "News", "News and announcements", "Achievements, open positions and updates from the lab.") }}
 
 <section class="p-sec" id="news">
   <div class="wrap reveal">
     <ul class="p-news">
-      <li><time>2026</time><div><span class="chip-s tag-s">Achievement</span><h3>Exchange fellowship</h3><p>Mr. Aditya Garg was selected for the IIT Indore - KU Leuven Semester Exchange Fellowship Program (Outbound) 2026.</p></div></li>
-      <li><time>2026</time><div><span class="chip-s tag-s">Achievement</span><h3>Industry internship</h3><p>Miss Shailja Thakur was selected for a one-year internship at Hitachi Energy Technology Services Pvt. Ltd., Bengaluru.</p></div></li>
-      <li><time>25 Jun 2026</time><div><span class="chip-s warm tag-s">Open position</span><h3>Project Associate position</h3><p>Advertisement for a Project Associate position, sponsored by GRID-INDIA in collaboration with IIT Bombay, IISc and IIT Roorkee, Department of Electrical Engineering.</p><div class="links"><a class="h-more" href="https://indianinstituteoftechindore-my.sharepoint.com/:b:/g/personal/lokesh_iiti_ac_in/IQA2IhA8KohzQoT-vY70QyvZAUszYXMw0i-5fuBufAghSOo?e=aXVsLx" target="_blank" rel="noopener">Advertisement <b aria-hidden="true">›</b></a><a class="h-more" href="https://docs.google.com/forms/d/e/1FAIpQLSeO7Ydm-2uznzjyKx16cYPQ377VH-Izlvv098DLa75WmfJn6Q/viewform?usp=publish-editor" target="_blank" rel="noopener">Application form <b aria-hidden="true">›</b></a></div></div></li>
-      <li><time>15 May 2026</time><div><span class="chip-s warm tag-s">Open position</span><h3>Doctoral Research Scholar position</h3><p>Advertisement for a Doctoral Research Scholar position, sponsored by NUTTeO with the University of Toulouse, France, Department of Electrical Engineering.</p><div class="links"><a class="h-more" href="https://indianinstituteoftechindore-my.sharepoint.com/:b:/g/personal/lokesh_iiti_ac_in/IQDD2N3Un8QOQIE9ytyq8NW-AfLkmqsbeOefwmfNoeZ76nI?e=eb8FEU" target="_blank" rel="noopener">Advertisement <b aria-hidden="true">›</b></a><a class="h-more" href="https://docs.google.com/forms/d/e/1FAIpQLSd-no7GNnB-XyISW8ZQYpfQ9y6lmDEl-2HjppFrFKJgTtPcXA/viewform?usp=publish-editor" target="_blank" rel="noopener">Application form <b aria-hidden="true">›</b></a></div></div></li>
-      <li><time>15 Feb 2026</time><div><span class="chip-s warm tag-s">Open position</span><h3>Junior Research Fellow position</h3><p>Advertisement for a Junior Research Fellow position, sponsored by ANRF with NIT Kurukshetra, Department of Electrical Engineering.</p><div class="links"><a class="h-more" href="https://forms.gle/57Loho1dYxwuyc5b9" target="_blank" rel="noopener">Application form <b aria-hidden="true">›</b></a></div></div></li>
+      {% for n in news %}
+      <li{% if n.thumb %} class="has-img"{% endif %}><time>{{ n.date_display }}</time><div>{% if n.category %}<span class="chip-s{% if n.category|lower == 'open position' %} warm{% endif %} tag-s">{{ n.category }}</span>{% endif %}<h3>{{ n.title }}</h3><p>{{ n.text }}</p>{% if n.links %}<div class="links">{% for l in n.links %}<a class="h-more" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <b aria-hidden="true">›</b></a>{% endfor %}</div>{% endif %}</div>{% if n.thumb %}<img class="p-news-img" src="{{ n.thumb }}" alt="{{ n.alt or '' }}"{% if n.focus %} style="object-position:{{ n.focus }}"{% endif %} loading="lazy">{% endif %}</li>
+      {% endfor %}
     </ul>
   </div>
 </section>
-<section class="h-join p-sec tight">
-  <div class="wrap h-join-inner reveal">
-    <div>
-      <h3>Join the lab</h3>
-      <p>PhD, MS and M.Tech positions, project roles (JRF, Project Associate), B.Tech projects and summer internships.</p>
-    </div>
-    <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeubSmCvU0OahdhebVljgupJyZ5eQfEjfkGy8SmHtwso7TkWA/viewform?usp=dialog" target="_blank" rel="noopener">Submit your CV</a>
-  </div>
-</section>
+{{ m.join_band(site, "p-sec tight") }}
 <div style="height:84px"></div>
-</main>
-
-<footer id="site-footer"></footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+{% endblock %}

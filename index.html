@@ -1,32 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grid Dynamics and Computation Laboratory, IIT Indore</title>
-<meta name="description" content="Grid Dynamics and Computation Laboratory, IIT Indore: control, dynamics and stability of converter-infeed power systems, HVDC grids and modular multilevel converters (MMC).">
-<link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
-</head>
-<body class="home">
+{# PAGE TEMPLATE (home). Text that rarely changes lives here; news, research and people come from the files in the data/ folder. #}
+{% extends "_includes/base.html" %}
+{% import "_includes/macros.html" as m with context %}
+{% set is_home = true %}
+{% set title = "" %}
+{% set description = "Grid Dynamics and Computation Laboratory, IIT Indore: control, dynamics and stability of converter-infeed power systems, HVDC grids and modular multilevel converters (MMC)." %}
 
-<header id="site-header"></header>
-
-<main>
-
+{% block content %}
 <!-- 1. Full-width hero picture with headline -->
 <section class="h-hero">
   <img class="h-hero-img" src="images/hero-grid.svg" alt="Illustration of an HVDC transmission corridor at dusk running into a converter station, with wind turbines on the horizon">
-  <div class="h-eqs" aria-hidden="true">
-    <span class="eq">P<sub>e</sub> = P<sub>max</sub> sin δ</span>
-    <span class="eq">λ = σ ± jω</span>
-    <span class="eq">ζ = −σ/|λ|</span>
-    <span class="eq">ẋ = Ax + Bu</span>
-    <span class="eq">det(λI − A) = 0</span>
-    <span class="eq">I = YV</span>
-    <span class="eq">S = P + jQ</span>
-  </div>
+  {{ m.eqs() }}
   <div class="wrap h-hero-inner">
     <h1>Modeling, analysing and computing the dynamics of modern power grids</h1>
     <a class="h-pill" href="about.html"><span>Discover what we do</span><b aria-hidden="true">›</b></a>
@@ -45,52 +28,32 @@
   </div>
 </section>
 
-<!-- 3. Alternating image + text blocks -->
+<!-- 3. Alternating image + text blocks (edit in data/home.yml) -->
 <section class="h-blocks">
   <div class="wrap">
-    <article class="h-row reveal">
-      <div class="h-img"><img src="images/hvdc.svg" alt="Illustration of HVDC transmission towers crossing green fields with wind turbines"></div>
+    {% for b in home.blocks %}
+    <article class="h-row{% if loop.index is even %} flip{% endif %} reveal">
+      <div class="h-img">{{ m.pic(b) }}</div>
       <div class="h-txt">
-        <div class="eyebrow">Our research</div>
-        <h3>From converter control to system-level stability</h3>
-        <p>We model HVDC grids and hybrid AC/DC systems, design robust converter controls, and use eigenvalue and frequency-domain methods to find interactions and stability margins, including in multi-vendor and black-box systems.</p>
-        <a class="h-more" href="research.html">Read more <b aria-hidden="true">›</b></a>
+        <div class="eyebrow">{{ b.eyebrow }}</div>
+        <h3>{{ b.title }}</h3>
+        <p>{{ b.text }}</p>
+        <a class="h-more" href="{{ b.link.href }}">{{ b.link.label }} <b aria-hidden="true">›</b></a>
       </div>
     </article>
-
-    <article class="h-row flip reveal">
-      <div class="h-img"><img src="images/mmc.svg" alt="Illustration of modular multilevel converter valve stacks in a converter hall"></div>
-      <div class="h-txt">
-        <div class="eyebrow">Our lab</div>
-        <h3>A laboratory-scale MMC prototype</h3>
-        <p>Theory is tested in hardware. We are building a laboratory-scale modular multilevel converter to validate small-signal models, compare capacitor-voltage balancing strategies and test controllers in unbalanced and weak AC conditions.</p>
-        <a class="h-more" href="research.html">Read more <b aria-hidden="true">›</b></a>
-      </div>
-    </article>
-
-    <article class="h-row reveal">
-      <div class="h-img"><img src="images/people.svg" alt="Network illustration of lab members' initials connected around the principal investigator"></div>
-      <div class="h-txt">
-        <div class="eyebrow">Our people</div>
-        <h3>A growing team of researchers and students</h3>
-        <p>Postdoctoral researchers, PhD scholars, MS and M.Tech students, B.Tech project students and interns work together with partners at KU Leuven, IIT Bombay, IISc, IIT Roorkee, the University of Toulouse and GRID-INDIA.</p>
-        <a class="h-more" href="team.html">Meet the team <b aria-hidden="true">›</b></a>
-      </div>
-    </article>
-
+    {% endfor %}
   </div>
 </section>
 
-<!-- 4. Research domains as picture tiles -->
+<!-- 4. Research domains as picture tiles (edit in data/research.yml) -->
 <section class="alt h-domains">
   <div class="wrap reveal">
     <h2>Our research domains</h2>
     <p class="lead">Four connected directions, from converter-level design to system-level analysis and computation.</p>
     <div class="h-tiles">
-      <a class="h-tile" href="research.html"><img src="images/hvdc.svg" alt=""><div><span>P<sub>dc</sub> = V<sub>dc</sub> · I<sub>dc</sub></span><h3>HVDC grids and hybrid AC/DC systems</h3><b>Read more ›</b></div></a>
-      <a class="h-tile" href="research.html"><img src="images/mmc.svg" alt=""><div><span>v<sub>u</sub> + v<sub>l</sub> ≈ V<sub>dc</sub></span><h3>Modular multilevel converters</h3><b>Read more ›</b></div></a>
-      <a class="h-tile" href="research.html"><img src="images/stability.svg" alt=""><div><span>λ = σ ± jω</span><h3>Converter interaction and stability</h3><b>Read more ›</b></div></a>
-      <a class="h-tile" href="research.html"><img src="images/network.svg" alt=""><div><span>ẋ = Ax + Bu</span><h3>Wide-area simulation and computation</h3><b>Read more ›</b></div></a>
+      {% for t in research.themes %}
+      <a class="h-tile" href="research.html">{{ m.pic(t, decorative=true) }}<div><span>{{ t.eq_short|safe }}</span><h3>{{ t.title }}</h3><b>Read more ›</b></div></a>
+      {% endfor %}
     </div>
     <div class="h-interests">
       <div class="h-int-head">
@@ -99,79 +62,61 @@
         <a class="h-more" href="research.html">All research themes <b aria-hidden="true">›</b></a>
       </div>
       <ul class="h-int-list">
-        <li>Design and implementation of modular multilevel converters (MMC)</li>
-        <li>Converter interaction and stability analysis</li>
-        <li>Modeling, dynamics and control of hybrid AC/DC systems</li>
-        <li>Overlay of the HVDC grid</li>
-        <li>MMC interconnection to unbalanced and weak systems</li>
-        <li>Robust controller design for MMC</li>
+        {% for i in research.interests %}<li>{{ i }}</li>
+        {% endfor %}
       </ul>
     </div>
   </div>
 </section>
 
-<!-- 5. Lab events and highlights slideshow -->
+<!-- 5. Lab events and highlights slideshow (fed by data/news.yml: items with highlight: true) -->
+{% if highlights %}
 <section class="h-events">
   <div class="wrap reveal">
     <h2>Lab events and recent highlights</h2>
-    <p class="lead">Conferences, visits, milestones and life in the lab.</p>
+    <p class="lead">Conferences, visits, milestones and life in the lab. <a href="news.html">All news ›</a></p>
     <div class="h-show" id="show" aria-roledescription="carousel" aria-label="Lab events and highlights">
-      <figure class="h-slide on" aria-roledescription="slide" aria-label="1 of 5">
-        <img src="images/mmc.svg" alt="">
-        <figcaption><time>Dec 2026</time><h3>Paper accepted at IEEE PEDES 2026, IIT Guwahati</h3><p>Small-signal modeling and experimental validation of an MMC-based converter with comparative voltage balancing strategies.</p></figcaption>
+      {% for n in highlights %}
+      <figure class="h-slide{% if loop.first %} on{% endif %}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}">
+        <img src="{{ n.photo or 'images/hero-grid.svg' }}" alt="{{ n.alt or '' }}"{% if n.focus %} style="object-position:{{ n.focus }}"{% endif %}{% if not loop.first %} loading="lazy"{% endif %}>
+        <figcaption><time>{{ n.date_display }}</time><h3>{{ n.title }}</h3><p>{{ n.text|truncate(220, False, '…') }}</p></figcaption>
       </figure>
-      <figure class="h-slide" aria-roledescription="slide" aria-label="2 of 5">
-        <img src="images/stability.svg" alt="">
-        <figcaption><time>Oct 2026</time><h3>IEEE PES ISGT Europe 2026, Budapest</h3><p>Interaction assessment of converter-interfaced power systems using the proximal eigenvalue displacement approach.</p></figcaption>
-      </figure>
-      <figure class="h-slide" aria-roledescription="slide" aria-label="3 of 5">
-        <img src="images/network.svg" alt="">
-        <figcaption><time>2026</time><h3>IIT Indore - KU Leuven exchange</h3><p>Aditya Garg heads to KU Leuven, Belgium, on the semester exchange fellowship.</p></figcaption>
-      </figure>
-      <figure class="h-slide" aria-roledescription="slide" aria-label="4 of 5">
-        <img src="images/hvdc.svg" alt="">
-        <figcaption><time>2026</time><h3>GRID-INDIA wide-area simulation project</h3><p>Report on wide-area simulation frameworks for renewable energy and HVDC systems, with IIT Bombay, IISc and IIT Roorkee.</p></figcaption>
-      </figure>
-      <figure class="h-slide" aria-roledescription="slide" aria-label="5 of 5">
-        <img src="images/people.svg" alt="">
-        <figcaption><time>Dec 2024</time><h3>NPSC 2024 at IIT Indore</h3><p>The lab presented control techniques for MMCs in unbalanced grids at the National Power Systems Conference.</p></figcaption>
-      </figure>
+      {% endfor %}
       <button class="h-nav prev" type="button" aria-label="Previous slide">‹</button>
       <button class="h-nav next" type="button" aria-label="Next slide">›</button>
-      <div class="h-dots"><button type="button" aria-label="Show slide 1" class="on"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button><button type="button" aria-label="Show slide 4"></button><button type="button" aria-label="Show slide 5"></button></div>
+      <div class="h-dots">{% for n in highlights %}<button type="button" aria-label="Show slide {{ loop.index }}"{% if loop.first %} class="on"{% endif %}></button>{% endfor %}</div>
     </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 5b. Life in the lab: newest photos from data/gallery.yml (hidden while there are none) -->
+{% if gallery.photos %}
+<section class="alt h-life">
+  <div class="wrap reveal">
+    <h2>Life in the lab</h2>
+    <p class="lead">Moments from experiments, visits and events. <a href="gallery.html">Open the gallery ›</a></p>
+    <div class="gal" data-gal>
+      {% for ph in gallery.photos[:6] %}{{ m.gal_item(ph) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 5c. Collaborations and funding (from data/collaborations.yml) -->
+<section class="h-partners">
+  <div class="wrap reveal">
+    <h2>Collaborations and funding</h2>
+    <p class="lead">We work with institutes in India and abroad, and with the agencies and companies that support our research. <a href="collaborations.html">See all collaborations ›</a></p>
+    {% for g in collaborations.groups %}
+    <div class="h-pgroup"><h3>{{ g.title }}</h3><div class="h-chips">{% for p in g.partners %}{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}<span>{{ p.name }}</span>{% endif %}{% endfor %}</div></div>
+    {% endfor %}
   </div>
 </section>
 
 <!-- 6. Join band -->
-<section class="h-join">
-  <div class="wrap h-join-inner reveal">
-    <div>
-      <h3>Join the lab</h3>
-      <p>PhD, MS and M.Tech positions, project roles (JRF, Project Associate), B.Tech projects and summer internships.</p>
-    </div>
-    <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeubSmCvU0OahdhebVljgupJyZ5eQfEjfkGy8SmHtwso7TkWA/viewform?usp=dialog" target="_blank" rel="noopener">Submit your CV</a>
-  </div>
-</section>
+{{ m.join_band(site) }}
 
 <!-- 7. Questions band -->
-<section class="h-ask">
-  <div class="wrap h-ask-grid reveal">
-    <div>
-      <h2>Questions about our research?</h2>
-      <p class="lead">Collaborations, student enquiries and visits are welcome. Write to <a href="mailto:lokesh@iiti.ac.in">lokesh@iiti.ac.in</a> or use the contact form.</p>
-    </div>
-    <div class="h-ask-btns">
-      <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfERuCvrAT9KfMFXqS3rf31dA7aDRgN2YZx3nTAeigzly0vkQ/viewform?usp=dialog" target="_blank" rel="noopener">Contact us</a>
-      <a class="btn outline" href="contact.html">Address and map</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer id="site-footer"></footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+{{ m.ask_band(site) }}
+{% endblock %}

@@ -1,0 +1,142 @@
+# TEAM
+# Principal investigator at the top, then groups of people.
+#
+# To add a person to a "cards" group, copy one block and edit it. Every line except `name` is optional:
+#
+#       - name: Firstname Lastname
+#         role: PhD Scholar · 2027-2032
+#         topic: What they work on (one line)
+#         note: Extra remark shown in italics (optional)
+#         photo: images/team/firstname-lastname.jpg   # optional; initials are shown if there is no photo
+#         linkedin: https://www.linkedin.com/in/...
+#         scholar: https://scholar.google.com/citations?user=...
+#         orcid: https://orcid.org/0000-0000-0000-0000
+#         researchgate: https://www.researchgate.net/profile/...
+#         github: https://github.com/...
+#         website: https://...
+#         email: name@iiti.ac.in
+#
+# Only the links you fill in are shown. "list" groups (B.Tech students, interns) use name, year, detail.
+# To move someone to alumni, move their block into a group with a title such as "Alumni".
+
+pi:
+  initials: LD
+  name: Dr. Lokesh Kumar Dewangan
+  role: Assistant Professor, Department of Electrical Engineering, IIT Indore
+  bio: Research on the control and dynamics of converter-infeed power systems. Motivated undergraduate and postgraduate students interested in this area are welcome to email their CV.
+  tags:
+  - Multilevel converters (MMC)
+  - Converter interaction and stability
+  - Hybrid AC/DC systems
+  - HVDC grid overlay
+  - MMC in unbalanced and weak systems
+  - Robust MMC control
+  education:
+  - Ph.D., Electrical Engineering, IIT Bombay (2021)
+  - M.Tech., Electrical Engineering, IIT Roorkee (2014)
+  - B.E., Electrical and Electronics Engineering, CSVTU Bhilai (2012)
+  experience:
+  - Assistant Professor, IIT Indore (Dec 2023 - present)
+  - Post-doc, KU Leuven, Belgium (2022-2023)
+  - Post-doc, Ecole Centrale de Nantes, France (2021-2022)
+  - Post-doc, IIT Bombay (2021)
+  - Lecturer, RGUKT Basar (2014-2015)
+  links:
+    cv: https://indianinstituteoftechindore-my.sharepoint.com/:b:/g/personal/lokesh_iiti_ac_in/IQBvGZTJr4P_RLuPF59myPk6AbjSD-F1Nb3Juj80oV_O0eA?e=WfQrUM
+    scholar: https://scholar.google.co.in/citations?user=wXwfi3kAAAAJ&hl=en
+    researchgate: https://www.researchgate.net/profile/Lokesh-Dewangan
+    linkedin: https://www.linkedin.com/in/lokesh-kumar-dewangan-854a4169/
+groups:
+- title: Postdoctoral researcher and PhD scholars
+  style: cards
+  people:
+  - name: Nibha Rani
+    role: Post-Doctoral Researcher · 2025-2027
+    topic: Wide-area simulation frameworks for renewable energy and HVDC dynamic behaviour
+    note: Sponsored by GRID-INDIA and IIT Bombay
+  - name: Aditya Pandey
+    role: PhD Scholar · 2024-2029
+    topic: Stability and interaction of multi-vendor converters in converter-infeed power systems
+  - name: Amit Kumar
+    role: PhD Scholar · 2026-2031
+    topic: Modelling and stability analysis of large converter-dominated networks
+  - name: Sanjeev
+    role: PhD Scholar · 2026-2031
+    topic: Laboratory-scale prototype of a modular multilevel converter (MMC)
+  - name: Minyahil Tanashu
+    role: Joint PhD Scholar
+    note: 'Joint programme: IIT Indore and MIT Ethiopia. Co-supervisor: Dr. Sharad Kumar Singh'
+  - name: Tedo Gera
+    role: Joint PhD Scholar
+    note: 'Joint programme: IIT Indore and MIT Ethiopia. Supervisor: Dr. Sharad Kumar Singh'
+- title: MS and M.Tech students
+  style: cards
+  people:
+  - name: Maha Janani
+    role: MS Scholar · 2025-2027
+    topic: Wide-area simulation frameworks for renewable energy and HVDC dynamic behaviour
+  - name: Shailja Thakur
+    role: M.Tech Student · 2025-2027
+    topic: Curve-fitted frequency-dependent model of a two-level converter connected to the grid
+  - name: Aditya Garg
+    role: M.Tech Student · 2025-2027
+    topic: Laboratory-scale MMC prototype
+- title: B.Tech project students
+  subtitle: Current and past
+  style: list
+  people:
+  - name: Tanish Kamal
+    year: '2026'
+    detail: Frequency-scanning-based stability assessment tool for converter-infeed power systems
+  - name: Pradeep Swami
+    year: '2026'
+    detail: Laboratory-scale MMC prototype
+  - name: Daksh Chandel
+    year: '2026'
+    detail: Digital system power analysis, from RTL to place-and-route
+  - name: Yash Baghel
+    year: '2025'
+    detail: Grey-box modelling of converter-interfaced power systems
+  - name: Aman
+    year: '2025'
+    detail: Grey-box modelling of converter-interfaced power systems
+  - name: Maloth Karthikeya
+    year: '2025'
+    detail: Primary and secondary controller design for hybrid multi-terminal HVDC systems
+  - name: Jash Faladu
+    year: '2024'
+    detail: Converter modelling for high-frequency applications using a black-box approach
+  - name: Abhinn Tari
+    year: '2024'
+    detail: Power system monitoring using drones
+- title: Interns
+  subtitle: Current and past
+  style: list
+  people:
+  - name: Kajal Sahu
+    year: '2026'
+    detail: Govt. J. Yoganandam Chhattisgarh College, Raipur
+  - name: Alok Kumar
+    year: '2025'
+    detail: IIEST Shibpur
+  - name: Sandeep Srinivasan
+    year: '2025'
+    detail: NIT Trichy
+  - name: Aryan Prajapati
+    year: '2025'
+    detail: MANIT Bhopal
+  - name: Ankita Kumari
+    year: '2024'
+    detail: IIT (ISM) Dhanbad
+  - name: Isha Shree
+    year: '2024'
+    detail: MNIT Jaipur
+- title: Alumni
+  subtitle: Where our students went next
+  style: list
+  people: []
+  # Add alumni here. Example (remove the leading # and fix the spaces):
+  # people:
+  #   - name: Firstname Lastname
+  #     year: 2026
+  #     detail: M.Tech 2024-2026, now at Company / University

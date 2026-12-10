@@ -1,0 +1,14 @@
+# LIFE IN THE LAB: PHOTO GALLERY
+# While this list is empty, the Gallery page and menu item do not appear. Add the first photo and they appear by themselves.
+#
+# 1. Upload the photo to the images/gallery folder (any size, phone photos are fine).
+# 2. Paste a block like this below, replacing the example:
+#
+#   - photo: images/gallery/2027-02-workshop.jpg
+#     caption: Participants of the HVDC workshop, February 2027
+#     date: 2027-02            # optional: newest photos come first
+#     focus: "50% 40%"        # optional: which part stays visible when the photo is cropped
+#
+# The newest 6 photos also appear on the home page ("Life in the lab").
+
+photos: []

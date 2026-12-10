@@ -1,0 +1,197 @@
+# PUBLICATIONS
+# To add a paper, copy one block below, paste it at the top of the list and edit it.
+# The order on the page is automatic (newest year first) and the counters update by themselves.
+#
+#   - year: 2027
+#     type: journal            # journal | conference | report
+#     title: Full title of the paper
+#     authors: A. Author, B. Author and Lokesh Dewangan
+#     venue: IEEE Transactions on Power Systems, vol. 1, no. 1, pp. 1-10
+#     status: Accepted         # optional: Submitted | Accepted (shows a small badge). Delete the line when published.
+#     links:                   # optional: delete these 3 lines if there are no links
+#       - {label: DOI, url: "https://doi.org/..."}
+#       - {label: Preprint, url: "https://..."}
+
+- year: 2026
+  type: journal
+  title: A Decomposition-Based Approach for Efficient Stability Assessment Using Modular Open-Loop Eigen-Sensitivity
+  authors: Aditya Pandey and Lokesh Dewangan
+  venue: IEEE Transactions on Power Systems
+  status: Submitted
+- year: 2026
+  type: journal
+  title: Interaction Metric Based Exhaustive Modal Analysis of EMT Interconnected Large-Scale Power Systems
+  authors: Aditya Pandey, Lokesh Dewangan and Mohamed Kouki
+  venue: Electric Power Systems Research (EPSR)
+  status: Submitted
+  links:
+  - label: Preprint (SSRN)
+    url: https://doi.org/10.2139/ssrn.7506508
+- year: 2026
+  type: journal
+  title: Selective Parametric Eigenvalue Analysis for Efficient Interaction Assessment in Partial Black-Box Power System
+  authors: Dongyeong Lee, Lokesh Dewangan, Francisco Javier Cifuentes Garcia and Jef Beerten
+  venue: IEEE Transactions on Power Systems
+  status: Submitted
+- year: 2026
+  type: journal
+  title: A data-driven geographic information system and machine learning-based multi-criteria framework for strategic wind power plant siting
+  authors: Tewodros Gera Workineh, Getachew Biru Worku, Sharad Kumar Singh, Lokesh Kumar Dewangan, Habtamu Asresahagn Mebrat and Tassew Tadiwos Zewdie
+  venue: Scientific Reports, Nature Portfolio
+  links:
+  - label: DOI
+    url: https://doi.org/10.1038/s41598-026-51265-9
+  - label: Paper
+    url: https://www.nature.com/articles/s41598-026-51265-9
+- year: 2026
+  type: journal
+  title: Interaction Assessment of Converter Interfaced Power Systems Using Proximal Eigenvalue Displacement Approach
+  authors: Lokesh Dewangan, Francesco Giacomo Puricelli and Jef Beerten
+  venue: IEEE Transactions on Power Systems, vol. 41, no. 4, pp. 2454-2467
+  links:
+  - label: DOI
+    url: https://doi.org/10.1109/TPWRS.2025.3647749
+  - label: Preprint
+    url: https://www.techrxiv.org/doi/full/10.36227/techrxiv.172840593.36656277
+- year: 2022
+  type: journal
+  title: Robust Decoupled Outer-Control Design for HVDC Grid with Weak AC System Interconnection
+  authors: Lokesh Dewangan and Himanshu J. Bahirat
+  venue: IEEE Transactions on Power Delivery, vol. 37, no. 3, pp. 2337-2347
+  links:
+  - label: DOI
+    url: https://doi.org/10.1109/TPWRD.2021.3110326
+- year: 2020
+  type: journal
+  title: Controller Interaction and Stability Margins in Mixed SCR MMC-based HVDC Grid
+  authors: Lokesh Dewangan and Himanshu J. Bahirat
+  venue: IEEE Transactions on Power Systems, vol. 35, no. 4, pp. 2835-2846
+  links:
+  - label: DOI
+    url: https://doi.org/10.1109/TPWRS.2019.2959066
+- year: 2026
+  type: conference
+  title: Small-Signal Modeling and Experimental Validation of an MMC-based Converter with Comparative Voltage Balancing Strategies
+  authors: Aditya Pandey, Aditya Garg and Lokesh Dewangan
+  venue: IEEE International Conference on Power Electronics, Drives and Energy Systems (PEDES), IIT Guwahati, India, 16-19 Dec 2026
+  status: Accepted
+- year: 2026
+  type: conference
+  title: Interaction Assessment of Converter Interfaced Power Systems Using Proximal Eigenvalue Displacement Approach
+  authors: Lokesh Dewangan, Francesco Giacomo Puricelli and Jef Beerten
+  venue: IEEE PES Innovative Smart Grid Technologies (ISGT) Europe, Budapest, Hungary, 19-22 Oct 2026
+  status: Accepted
+  links:
+  - label: Preprint
+    url: https://www.techrxiv.org/doi/full/10.36227/techrxiv.172840593.36656277
+- year: 2025
+  type: conference
+  title: Modular Open-loop Eigen-sensitivity Analysis for Computation-efficient Stability Assessment
+  authors: Aditya Pandey and Lokesh Dewangan
+  venue: International Conference on Power Systems (ICPS), IIT Hyderabad, India, 7-9 Dec 2025
+  links:
+  - label: DOI
+    url: https://doi.org/10.1109/ICPS67276.2025.11364762
+- year: 2025
+  type: conference
+  title: 'A Review on Rural Electrification Planning: Geospatial Modeling Frameworks and Machine Learning in Energy Information Systems'
+  authors: T. G. Gera, G. B. Worku, S. K. Singh, Lokesh Dewangan and T. Zewdie
+  venue: 13th EAI International Conference on Advancements of Science and Technology, Bahir Dar, Ethiopia, 7-9 Nov 2025
+- year: 2025
+  type: conference
+  title: 'Determining Optimal Location of Wind Farm Using Fuzzy Analytical Hierarchical Process: A Case Study in Ethiopia''s Amhara Region'
+  authors: T. G. Gera, G. B. Worku, S. K. Singh, Lokesh Dewangan and T. Zewdie
+  venue: 13th EAI International Conference on Advancements of Science and Technology, Bahir Dar, Ethiopia, 7-9 Nov 2025
+- year: 2025
+  type: conference
+  title: Hybrid Cuk-SEPIC Converter for Enhanced PV Module Optimization under Partial Shading
+  authors: Minyahil T., T. Zewdie, Tefera Y., Lokesh Dewangan, S. K. Singh, T. Zewdie and Y. M. Getinet
+  venue: 13th EAI International Conference on Advancements of Science and Technology, Bahir Dar, Ethiopia, 7-9 Nov 2025
+- year: 2025
+  type: conference
+  title: Design Optimization of Combined SEPTIC-Cuk Converter Using GA, MOPSO, MODE
+  authors: Minyahil T., T. Zewdie, Tefera Y., Lokesh Dewangan, S. K. Singh, T. Zewdie and Y. M. Getinet
+  venue: 13th EAI International Conference on Advancements of Science and Technology, Bahir Dar, Ethiopia, 7-9 Nov 2025
+- year: 2024
+  type: conference
+  title: Control Techniques for MMCs in Unbalanced Grids with Various Transformer Configurations
+  authors: Shilpi Kedia, Lokesh Dewangan and Himanshu J. Bahirat
+  venue: National Power Systems Conference (NPSC), IIT Indore, India, Dec 2024
+  links:
+  - label: DOI
+    url: https://doi.org/10.1109/NPSC61626.2024.10986872
+- year: 2024
+  type: conference
+  title: Automated Frequency-Domain Small-Signal Stability Analysis of Electrical Energy Hubs
+  authors: Francisco Garcia, Thomas Roose, Ozgur Sakinci, Dongyeong Lee, Lokesh Dewangan, Eros Avdiaj and Jef Beerten
+  venue: IEEE PES ISGT Europe, Dubrovnik, Croatia, Oct 2024
+  links:
+  - label: DOI
+    url: https://doi.org/10.1109/ISGTEUROPE62998.2024.10863484
+  - label: PDF
+    url: https://lirias.kuleuven.be/retrieve/783785
+- year: 2023
+  type: conference
+  title: Converter Interaction Identification using Open-Loop Mode Transition Criterion
+  authors: Lokesh Dewangan, Francesco Giacomo Puricelli and Jef Beerten
+  venue: IEEE PES ISGT Europe, Universite Grenoble Alpes, France, Oct 2023
+  links:
+  - label: DOI
+    url: https://doi.org/10.1109/ISGTEUROPE56780.2023.10407769
+- year: 2020
+  type: conference
+  title: Impact of an Advanced Cable Model and Synchronous Generator on Stability of HVDC Grid
+  authors: Lokesh Dewangan and Himanshu J. Bahirat
+  venue: IEEE PES ISGT Europe, The Hague, Netherlands, Oct 2020
+  links:
+  - label: DOI
+    url: https://doi.org/10.1109/ISGT-Europe47291.2020.9248847
+- year: 2017
+  type: conference
+  title: Impact of system parameters and controller gain on the stability of a multi-terminal DC grid
+  authors: Lokesh Dewangan and Himanshu J. Bahirat
+  venue: 7th International Conference on Power Systems (ICPS), pp. 212-217, Pune, India, Dec 2017
+  links:
+  - label: DOI
+    url: https://doi.org/10.1109/ICPES.2017.8387295
+- year: 2017
+  type: conference
+  title: Comparison of HVDC grid control strategies
+  authors: Lokesh Dewangan and Himanshu J. Bahirat
+  venue: IEEE PES Asia-Pacific Power and Energy Engineering Conference (APPEEC), Bangalore, India, Nov 2017
+  links:
+  - label: DOI
+    url: https://doi.org/10.1109/APPEEC.2017.8308952
+- year: 2017
+  type: conference
+  title: An Overlay of MTDC Grid to Relieve Congestion of Power System
+  authors: Lokesh Dewangan and Himanshu J. Bahirat
+  venue: Large Scale Grid Integration of Renewable Energy in India, Delhi, India, Sept 2017
+  links:
+  - label: Event
+    url: https://regridintegrationindia.org/2017/
+- year: 2014
+  type: conference
+  title: Linear Matrix Inequality (LMI) based supplementary controller for TCSC
+  authors: Lokesh Dewangan, G. N. Pillai and Bhavin Shah
+  venue: IEEE National Conference on EPICS, GECT Delhi, India, March 2014
+- year: 2026
+  type: report
+  title: Investigation of Wide-Area Simulation Frameworks for Renewable Energy and HVDC Systems to accurately capture their Dynamic Behaviour
+  authors: Anil Kulkerni, Gurunath Gurrela, Himanshu Jain, Himanshu Bahirat and Lokesh Dewangan
+  venue: Project report, GRID-INDIA, IITB, IISc, IITR, IIT Indore, India
+- year: 2022
+  type: report
+  title: Bipolar HVDC Connections in Grid Forming Mode. Time and Frequency-Domain Analyses
+  authors: Francesco Giacomo Puricelli, Lokesh Dewangan and Jef Beerten
+  venue: Commissioned by RTE, KU Leuven, Belgium
+- year: 2022
+  type: report
+  title: Modular multilevel converter modeling
+  authors: Ozgur Can Sakinci, Lokesh Dewangan, Francesco Giacomo Puricelli, Sadegh Mousavi Shoushtari and Jef Beerten
+  venue: HVDC R&D Collaboration commissioned by ENGIE LABORELEC, KU Leuven, Belgium
+- year: 2022
+  type: report
+  title: Report describing the grid-level DVPP control and its interactions with other grid components
+  authors: V. Thomas, J. K. Goyal, Lokesh Dewangan and B. Marinescu
+  venue: POSYTYF project, Nantes, France

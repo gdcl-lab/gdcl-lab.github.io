@@ -1,0 +1,40 @@
+# SITE-WIDE SETTINGS: menu, e-mail addresses, forms, address.
+# Change a value here and it changes on every page.
+
+title: Grid Dynamics and Computation Laboratory
+institute: IIT Indore
+
+# The public address of the site, without a trailing slash. Update this after you change the URL.https://griddynamicscomputationlab.github.io/gdcl
+url: https://gdcl-lab.github.io
+
+# How many highlighted news items appear in the home-page slideshow.
+home_slides: 6
+
+nav:                       # the top menu, in order
+  - {href: about.html, label: About}
+  - {href: research.html, label: Research}
+  - {href: publications.html, label: Publications}
+  - {href: team.html, label: Team}
+  - {href: news.html, label: News}
+  - {href: collaborations.html, label: Collaborations}
+  - {href: gallery.html, label: Gallery, show_if: gallery}   # appears automatically once data/gallery.yml has a photo
+  - {href: join.html, label: Join Us}
+  - {href: contact.html, label: Contact, cta: true}
+
+emails:
+  - powerdyn101@gmail.com
+  - lokesh@iiti.ac.in
+main_email: lokesh@iiti.ac.in
+
+join_form: https://docs.google.com/forms/d/e/1FAIpQLSeubSmCvU0OahdhebVljgupJyZ5eQfEjfkGy8SmHtwso7TkWA/viewform?usp=dialog
+contact_form: https://docs.google.com/forms/d/e/1FAIpQLSfERuCvrAT9KfMFXqS3rf31dA7aDRgN2YZx3nTAeigzly0vkQ/viewform?usp=dialog
+contact_form_embed: https://docs.google.com/forms/d/e/1FAIpQLSfERuCvrAT9KfMFXqS3rf31dA7aDRgN2YZx3nTAeigzly0vkQ/viewform?embedded=true
+
+address:
+  - Grid Dynamics and Computation Laboratory
+  - Dept. of Electrical Engineering
+  - Indian Institute of Technology Indore
+  - Simrol, Indore, Madhya Pradesh, India 453552
+map_link: https://maps.app.goo.gl/4NGoZbb5AfSsnvuN9
+map_embed: https://www.google.com/maps?q=Indian+Institute+of+Technology+Indore,+Simrol,+Madhya+Pradesh+453552&output=embed
+

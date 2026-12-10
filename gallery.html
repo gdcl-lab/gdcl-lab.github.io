@@ -1,0 +1,19 @@
+{# This page is only built when data/gallery.yml contains at least one photo. #}
+{% extends "_includes/base.html" %}
+{% import "_includes/macros.html" as m with context %}
+{% set title = "Gallery" %}
+{% set description = "Life in the Grid Dynamics and Computation Laboratory: experiments, visits and events." %}
+
+{% block content %}
+{{ m.page_hero("images/people.svg", "50% 50%", "Gallery", "Life in the lab", "Experiments, visits and events.") }}
+
+<section class="p-sec">
+  <div class="wrap reveal">
+    <div class="gal" data-gal>
+      {% for ph in gallery.photos %}{{ m.gal_item(ph) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{{ m.join_band(site, "p-sec tight") }}
+<div style="height:84px"></div>
+{% endblock %}

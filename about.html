@@ -1,29 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About | Grid Dynamics and Computation Laboratory, IIT Indore</title>
-<meta name="description" content="About the Grid Dynamics and Computation Laboratory at the Department of Electrical Engineering, IIT Indore.">
-<link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="pages.css">
-</head>
-<body>
+{% extends "_includes/base.html" %}
+{% import "_includes/macros.html" as m with context %}
+{% set title = "About" %}
+{% set description = "About the Grid Dynamics and Computation Laboratory at the Department of Electrical Engineering, IIT Indore." %}
 
-<header id="site-header"></header>
-
-<main>
-<section class="p-hero">
-  <img src="images/hero-grid.svg" alt="" style="object-position:80% 60%">
-  <div class="h-eqs" aria-hidden="true"><span class="eq">P<sub>e</sub> = P<sub>max</sub> sin δ</span><span class="eq">λ = σ ± jω</span><span class="eq">ẋ = Ax + Bu</span><span class="eq">det(λI − A) = 0</span><span class="eq">I = YV</span><span class="eq">ζ = −σ/|λ|</span><span class="eq">S = P + jQ</span></div>
-  <div class="wrap">
-    <div class="p-crumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span>About</span></div>
-    <h1>Where grid physics meets computation</h1>
-    <p>Control and dynamics of converter-infeed power systems at IIT Indore.</p>
-  </div>
-</section>
+{% block content %}
+{{ m.page_hero("images/hero-grid.svg", "80% 60%", "About", "Where grid physics meets computation", "Control and dynamics of converter-infeed power systems at IIT Indore.") }}
 
 <section class="h-statement">
   <div class="wrap h-statement-grid reveal">
@@ -62,39 +43,12 @@
       <div class="h-txt">
         <div class="eyebrow">Community</div>
         <h3>Working with partners in India and abroad</h3>
-        <div class="p-chips"><span>KU Leuven</span><span>IIT Bombay</span><span>IISc Bangalore</span><span>IIT Roorkee</span><span>University of Toulouse</span><span>GRID-INDIA</span><span>École Centrale de Nantes</span><span>NIT Kurukshetra</span><span>MIT Ethiopia</span></div><p>We collaborate with universities, research institutes and industry, and welcome new partners for joint projects, student exchanges and visits.</p>
-        <a class="h-more" href="team.html">Meet the team <b aria-hidden="true">›</b></a>
+        <div class="p-chips">{% for g in collaborations.groups %}{% for p in g.partners %}<span>{{ p.name }}</span>{% endfor %}{% endfor %}</div><p>We collaborate with universities, research institutes and industry, and welcome new partners for joint projects, student exchanges and visits.</p>
+        <a class="h-more" href="collaborations.html">Our collaborations <b aria-hidden="true">›</b></a>
       </div>
     </article>
-
   </div>
 </section>
-<section class="h-join p-sec tight">
-  <div class="wrap h-join-inner reveal">
-    <div>
-      <h3>Join the lab</h3>
-      <p>PhD, MS and M.Tech positions, project roles (JRF, Project Associate), B.Tech projects and summer internships.</p>
-    </div>
-    <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeubSmCvU0OahdhebVljgupJyZ5eQfEjfkGy8SmHtwso7TkWA/viewform?usp=dialog" target="_blank" rel="noopener">Submit your CV</a>
-  </div>
-</section>
-<section class="h-ask">
-  <div class="wrap h-ask-grid reveal">
-    <div>
-      <h2>Questions about our research?</h2>
-      <p class="lead">Collaborations, student enquiries and visits are welcome. Write to <a href="mailto:lokesh@iiti.ac.in">lokesh@iiti.ac.in</a> or use the contact form.</p>
-    </div>
-    <div class="h-ask-btns">
-      <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfERuCvrAT9KfMFXqS3rf31dA7aDRgN2YZx3nTAeigzly0vkQ/viewform?usp=dialog" target="_blank" rel="noopener">Contact us</a>
-      <a class="btn outline" href="contact.html">Address and map</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer id="site-footer"></footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+{{ m.join_band(site, "p-sec tight") }}
+{{ m.ask_band(site) }}
+{% endblock %}

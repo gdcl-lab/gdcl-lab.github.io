@@ -1,0 +1,30 @@
+# HOME PAGE: the three picture + text blocks under the mission statement.
+# `photo` (optional) replaces the illustration. Upload photos to images/lab and write e.g.  photo: images/lab/prototype.jpg
+
+blocks:
+  - eyebrow: Our research
+    title: From converter control to system-level stability
+    text: We model HVDC grids and hybrid AC/DC systems, design robust converter controls, and use eigenvalue and frequency-domain methods to find interactions and stability margins, including in multi-vendor and black-box systems.
+    link: {href: research.html, label: Read more}
+    illustration: images/hvdc.svg
+    illustration_alt: Illustration of HVDC transmission towers crossing green fields with wind turbines
+    # photo: images/lab/xxx.jpg
+    # photo_alt: ...
+
+  - eyebrow: Our lab
+    title: A laboratory-scale MMC prototype
+    text: Theory is tested in hardware. We are building a laboratory-scale modular multilevel converter to validate small-signal models, compare capacitor-voltage balancing strategies and test controllers in unbalanced and weak AC conditions.
+    link: {href: research.html, label: Read more}
+    illustration: images/mmc.svg
+    illustration_alt: Illustration of modular multilevel converter valve stacks in a converter hall
+    # photo: images/lab/mmc-prototype.jpg
+    # photo_alt: The laboratory-scale MMC prototype
+
+  - eyebrow: Our people
+    title: A growing team of researchers and students
+    text: Postdoctoral researchers, PhD scholars, MS and M.Tech students, B.Tech project students and interns work together with partners at KU Leuven, IIT Bombay, IISc, IIT Roorkee, the University of Toulouse and GRID-INDIA.
+    link: {href: team.html, label: Meet the team}
+    illustration: images/people.svg
+    illustration_alt: Network illustration of lab members' initials connected around the principal investigator
+    # photo: images/lab/group-photo.jpg
+    # photo_alt: The lab group

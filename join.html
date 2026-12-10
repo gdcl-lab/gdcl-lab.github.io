@@ -1,29 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join Us | Grid Dynamics and Computation Laboratory, IIT Indore</title>
-<meta name="description" content="Join the Grid Dynamics and Computation Laboratory: PhD, MS, M.Tech, project positions, interns and collaborations.">
-<link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="pages.css">
-</head>
-<body>
+{% extends "_includes/base.html" %}
+{% import "_includes/macros.html" as m with context %}
+{% set title = "Join Us" %}
+{% set description = "Join the Grid Dynamics and Computation Laboratory: PhD, MS, M.Tech, project positions, interns and collaborations." %}
 
-<header id="site-header"></header>
-
-<main>
-<section class="p-hero">
-  <img src="images/mmc.svg" alt="" style="object-position:50% 40%">
-  <div class="h-eqs" aria-hidden="true"><span class="eq">P<sub>e</sub> = P<sub>max</sub> sin δ</span><span class="eq">λ = σ ± jω</span><span class="eq">ẋ = Ax + Bu</span><span class="eq">det(λI − A) = 0</span><span class="eq">I = YV</span><span class="eq">ζ = −σ/|λ|</span><span class="eq">S = P + jQ</span></div>
-  <div class="wrap">
-    <div class="p-crumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span>Join us</span></div>
-    <h1>Join the lab</h1>
-    <p>Open to motivated students and researchers in power systems, HVDC and MMC.</p>
-  </div>
-</section>
+{% block content %}
+{{ m.page_hero("images/mmc.svg", "50% 40%", "Join us", "Join the lab", "Open to motivated students and researchers in power systems, HVDC and MMC.") }}
 
 <section class="h-statement">
   <div class="wrap h-statement-grid reveal">
@@ -53,26 +34,13 @@
     <h2>How to apply</h2>
     <p class="lead">Three steps, in this order.</p>
     <ol class="p-steps">
-      <li><h3>Submit your CV</h3><p>Fill in the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeubSmCvU0OahdhebVljgupJyZ5eQfEjfkGy8SmHtwso7TkWA/viewform?usp=dialog" target="_blank" rel="noopener">CV submission form</a> with your background and interests.</p></li>
+      <li><h3>Submit your CV</h3><p>Fill in the <a href="{{ site.join_form }}" target="_blank" rel="noopener">CV submission form</a> with your background and interests.</p></li>
       <li><h3>Check open positions</h3><p>Funded positions and their deadlines are posted on the <a href="news.html">News</a> page with their own application forms.</p></li>
-      <li><h3>Write to the PI</h3><p>For questions about fit or topics, email <a href="mailto:lokesh@iiti.ac.in">lokesh@iiti.ac.in</a>.</p></li>
+      <li><h3>Write to the PI</h3><p>For questions about fit or topics, email <a href="mailto:{{ site.main_email }}">{{ site.main_email }}</a>.</p></li>
     </ol>
   </div>
 </section>
-<section class="h-join p-sec">
-  <div class="wrap h-join-inner reveal">
-    <div>
-      <h3>Join the lab</h3>
-      <p>PhD, MS and M.Tech positions, project roles (JRF, Project Associate), B.Tech projects and summer internships.</p>
-    </div>
-    <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeubSmCvU0OahdhebVljgupJyZ5eQfEjfkGy8SmHtwso7TkWA/viewform?usp=dialog" target="_blank" rel="noopener">Submit your CV</a>
-  </div>
-</section>
+
+{{ m.join_band(site, "p-sec") }}
 <div style="height:84px"></div>
-</main>
-
-<footer id="site-footer"></footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+{% endblock %}
