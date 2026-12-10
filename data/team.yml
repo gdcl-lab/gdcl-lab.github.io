@@ -24,6 +24,7 @@ pi:
   name: Dr. Lokesh Kumar Dewangan
   role: Assistant Professor, Department of Electrical Engineering, IIT Indore
   bio: Research on the control and dynamics of converter-infeed power systems. Motivated undergraduate and postgraduate students interested in this area are welcome to email their CV.
+  photo: images/team/Lokesh_Dewangan.jpg
   tags:
   - Multilevel converters (MMC)
   - Converter interaction and stability
@@ -54,6 +55,7 @@ groups:
     role: Post-Doctoral Researcher · 2025-2027
     topic: Wide-area simulation frameworks for renewable energy and HVDC dynamic behaviour
     note: Sponsored by GRID-INDIA and IIT Bombay
+    photo: images/team/Nibha_Rani.jpg
     email: nibharani@iiti.ac.in
     linkedin: https://www.linkedin.com/in/nibha-rani-696489369/
     scholar: https://scholar.google.com/citations?user=t5-OM8AAAAJ
@@ -66,6 +68,7 @@ groups:
     role: PhD Scholar · 2024-2029
     topic: Stability and interaction of multi-vendor converters in converter-infeed power systems
     note: Sponsored by Ministry of Education (PhD)
+    photo: images/team/Aditya_Pandey.jpg
     email: phd2401102005@iiti.ac.in
     # linkedin: https://www.linkedin.com/in/...
     # scholar: https://scholar.google.com/citations?user=...
@@ -75,6 +78,7 @@ groups:
     role: Joint PhD Scholar · 2026-2031
     topic: Modelling and stability analysis of large converter-dominated networks
     note: 'Joint programme: IIT Indore and UTTOP France. Co-supervisor: Dr. Mohamed Kouki'
+    photo: images/team/Amit_Kumar.jpg
     email: phd2601102004@iiti.ac.in
     # linkedin: https://www.linkedin.com/in/...
     # scholar: https://scholar.google.com/citations?user=...
@@ -84,6 +88,7 @@ groups:
     role: PhD Scholar · 2026-2031
     topic: Laboratory-scale prototype of a modular multilevel converter (MMC)
     note: Sponsored by Ministry of Education (PhD)
+    photo: images/team/B_Sanjeev.jpg
     email: phd2601102006@iiti.ac.in
     linkedin: https://linkedin.com/in/sanjeev-bangali
     scholar: https://scholar.google.com/citations?user=...
@@ -95,6 +100,7 @@ groups:
   - name: Maha Janani
     role: MS Scholar · 2025-2027
     topic: Wide-area simulation frameworks for renewable energy and HVDC dynamic behaviour
+    photo: images/team/Maha_Janani.jpg
     email: ms2504102003@iiti.ac.in
     # linkedin: https://www.linkedin.com/in/...
     # scholar: https://scholar.google.com/citations?user=...
@@ -103,6 +109,7 @@ groups:
   - name: Shailja Thakur
     role: M.Tech Student · 2025-2027
     topic: Curve-fitted frequency-dependent model of a two-level converter connected to the grid
+    photo: images/team/Shailaja_Thakur.jpg
     email: mt2502102021@iiti.ac.in
     linkedin: https://www.linkedin.com/in/shailja-thakur-s73?utm_source=share_via&utm_content=profile&utm_medium=member_android
     # scholar: https://scholar.google.com/citations?user=...
@@ -111,6 +118,7 @@ groups:
   - name: Aditya Garg
     role: M.Tech Student · 2025-2027
     topic: Laboratory-scale MMC prototype
+    photo: images/team/Aditya_Garg.jpg
     email: mt2502102017@iiti.ac.in
     linkedin: https://www.linkedin.com/in/aditya-garg-351293358?utm_source=share_via&utm_content=profile&utm_medium=member_android
     # scholar: https://scholar.google.com/citations?user=...
@@ -121,11 +129,17 @@ groups:
   style: list
   people:
   - name: Tedo Gera
-    year: '2025'
-    detail: Joint PhD, IIT Indore and MIT Ethiopia
-  - name: Minyahil Tanashu
-    year: '2025'
-    detail: Joint PhD, IIT Indore and MIT Ethiopia
+   # photo: images/team/tedo-gera.jpg
+    role: Joint PhD · IIT Indore and MIT Ethiopia 2021-2025
+    topic: Thesis title or a one-line summary
+    note: Now at (organisation)
+    linkedin: https://www.linkedin.com/in/real-address
+  - name: Tedo Gera
+    photo: images/team/Minyahil_Tanashu.jpg
+    role: Joint PhD · IIT Indore and MIT Ethiopia 2021-2025
+    topic: Thesis title or a one-line summary
+    note: Now at (organisation)
+    linkedin: https://www.linkedin.com/in/real-address
 - title: B.Tech project students
   subtitle: Current and past
   style: list
