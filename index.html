@@ -138,7 +138,7 @@
     <h2>Collaborations and funding</h2>
     <p class="lead">We work with institutes in India and abroad, and with the agencies and companies that support our research. <a href="collaborations.html">See all collaborations ›</a></p>
     {% for g in collaborations.groups %}
-    <div class="h-pgroup"><h3>{{ g.title }}</h3><div class="h-chips">{% for p in g.partners %}{% if p.logo %}{% if p.url %}<a class="h-logo" href="{{ p.url }}" target="_blank" rel="noopener" title="{{ p.name }}"><img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy"></a>{% else %}<span class="h-logo" title="{{ p.name }}"><img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy"></span>{% endif %}{% elif p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}<span>{{ p.name }}</span>{% endif %}{% endfor %}</div></div>
+    <div class="h-pgroup"><h3>{{ g.title }}</h3><div class="h-chips">{% for p in g.partners %}{% if p.logo %}{% if p.url %}<a class="h-logo" href="{{ p.url }}" target="_blank" rel="noopener" title="{{ p.name }}"><span class="h-logo-img"><img src="{{ p.logo }}" alt="" loading="lazy"></span><span class="h-logo-name">{{ p.name }}</span></a>{% else %}<span class="h-logo" title="{{ p.name }}"><span class="h-logo-img"><img src="{{ p.logo }}" alt="" loading="lazy"></span><span class="h-logo-name">{{ p.name }}</span></span>{% endif %}{% elif p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}<span>{{ p.name }}</span>{% endif %}{% endfor %}</div></div>
     {% endfor %}
   </div>
 </section>
