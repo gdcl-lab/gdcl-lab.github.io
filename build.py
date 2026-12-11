@@ -18,6 +18,7 @@ import datetime
 import json
 import re
 import shutil
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -280,7 +281,7 @@ for g in collaborations.get("groups") or []:
         where = f"data/collaborations.yml, group '{g.get('title')}', partner {j}"
         need(p, ["name"], where)
         if not p.get("logo"):                                 # images/partners/<name-in-lowercase-with-dashes>.png|svg|jpg|webp
-            stem = re.sub(r"[^a-z0-9]+", "-", str(p["name"]).lower()).strip("-")
+            stem = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", str(p["name"])).encode("ascii", "ignore").decode().lower()).strip("-")   # "École" -> "ecole"
             for ext in (".svg", ".png", ".jpg", ".jpeg", ".webp"):
                 if (ROOT / "images" / "partners" / (stem + ext)).is_file():
                     p["logo"] = f"images/partners/{stem}{ext}"
