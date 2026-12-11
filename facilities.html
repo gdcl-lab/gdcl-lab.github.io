@@ -1,0 +1,47 @@
+{% extends "_includes/base.html" %}
+{% import "_includes/macros.html" as m with context %}
+{% set title = "Facilities" %}
+{% set description = "Hardware, simulators and computing resources of the Grid Dynamics and Computation Laboratory." %}
+
+{% block content %}
+{{ m.page_hero("images/mmc.svg", "50% 40%", "Facilities", "Lab facilities", "Hardware, simulation tools and computing resources.") }}
+
+<section class="h-statement">
+  <div class="wrap h-statement-grid reveal">
+    <h2 class="h-big">From converter hardware to large-network simulation.</h2>
+    <div><p>{{ facilities.intro }}</p></div>
+  </div>
+</section>
+
+{% if facilities.hardware %}
+<section class="h-blocks">
+  <div class="wrap">
+    {# Items come from data/facilities.yml #}
+    {% for f in facilities.hardware %}
+    <article class="h-row{% if loop.index is even %} flip{% endif %} reveal">
+      <div class="h-img">{{ m.pic(f) }}</div>
+      <div class="h-txt">
+        <div class="eyebrow">Hardware</div>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if facilities.software or facilities.computing %}
+<section class="alt p-sec">
+  <div class="wrap reveal">
+    <div class="p-facgrid">
+      {% if facilities.software %}<div><h2>Simulation and analysis tools</h2><ul class="p-faclist">{% for s in facilities.software %}<li>{{ s }}</li>{% endfor %}</ul></div>{% endif %}
+      {% if facilities.computing %}<div><h2>Computing</h2><ul class="p-faclist">{% for s in facilities.computing %}<li>{{ s }}</li>{% endfor %}</ul></div>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{{ m.join_band(site, "p-sec tight") }}
+<div style="height:84px"></div>
+{% endblock %}

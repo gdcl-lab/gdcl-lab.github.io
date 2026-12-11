@@ -1,30 +1,21 @@
-# HOME PAGE: the three picture + text blocks under the mission statement.
-# `photo` (optional) replaces the illustration. Upload photos to images/lab and write e.g.  photo: images/lab/prototype.jpg
+# HOME PAGE TEXT
+# These are the texts on the home page. The principal investigator can also change the first three, and add a
+# message box (notice), from the "Home" tab of the Google Sheet. Anything typed there replaces what is written here.
+# Research tiles, news slideshow, photos, publications, people counts and collaborations fill themselves in.
 
-blocks:
-  - eyebrow: Our research
-    title: From converter control to system-level stability
-    text: We model HVDC grids and hybrid AC/DC systems, design robust converter controls, and use eigenvalue and frequency-domain methods to find interactions and stability margins, including in multi-vendor and black-box systems.
-    link: {href: research.html, label: Read more}
-    illustration: images/hvdc.svg
-    illustration_alt: Illustration of HVDC transmission towers crossing green fields with wind turbines
-    # photo: images/lab/xxx.jpg
-    # photo_alt: ...
+hero_headline: Modeling, analysing and computing the dynamics of modern power grids
 
-  - eyebrow: Our lab
-    title: A laboratory-scale MMC prototype
-    text: Theory is tested in hardware. We are building a laboratory-scale modular multilevel converter to validate small-signal models, compare capacitor-voltage balancing strategies and test controllers in unbalanced and weak AC conditions.
-    link: {href: research.html, label: Read more}
-    illustration: images/mmc.svg
-    illustration_alt: Illustration of modular multilevel converter valve stacks in a converter hall
-    # photo: images/lab/mmc-prototype.jpg
-    # photo_alt: The laboratory-scale MMC prototype
+intro_title: "Our goal is clear: stable and secure power grids with power electronics at their core."
+intro_text: The Grid Dynamics and Computation Laboratory studies the control, dynamics and stability of converter-infeed power systems. As HVDC links, renewables and storage connect through power electronic converters, grids behave in new ways. We build the models, methods and tools that keep them stable.
 
-  - eyebrow: Our people
-    title: A growing team of researchers and students
-    text: Postdoctoral researchers, PhD scholars, MS and M.Tech students, B.Tech project students and interns work together with partners at KU Leuven, IIT Bombay, IISc, IIT Roorkee, the University of Toulouse and GRID-INDIA.
-    link: {href: team.html, label: Meet the team}
-    illustration: images/people.svg
-    illustration_alt: Network illustration of lab members' initials connected around the principal investigator
-    # photo: images/lab/group-photo.jpg
-    # photo_alt: The lab group
+# The "Inside the lab" section: a short generic text and a picture. It leads to the Facilities page (data/facilities.yml).
+# `photo` (optional) replaces the illustration: upload it to images/lab, e.g.  photo: images/lab/lab-overview.jpg
+lab:
+  eyebrow: Inside the lab
+  title: The hardware, simulators and tools behind our research
+  text: From a laboratory-scale modular multilevel converter to electromagnetic-transient simulation and computing resources, our facilities let us test models and controllers beyond theory. See what we work with, at a glance.
+  link_label: Explore the facilities
+  illustration: images/mmc.svg
+  illustration_alt: Illustration of modular multilevel converter valve stacks in a converter hall
+  # photo: images/lab/lab-overview.jpg
+  # photo_alt: The lab

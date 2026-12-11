@@ -17,12 +17,13 @@
   <div class="wrap">
     {# The four themes come from data/research.yml. Add a `photo:` line there to show a real lab photo. #}
     {% for t in research.themes %}
-    <article class="h-row{% if loop.index is even %} flip{% endif %} reveal">
+    <article id="{{ t.slug }}" class="h-row{% if loop.index is even %} flip{% endif %} reveal">
       <div class="h-img">{{ m.pic(t) }}</div>
       <div class="h-txt">
         <div class="eyebrow">{{ t.eyebrow }}</div>
         <h3>{{ t.title }}</h3>
         <div class="p-eq">{{ t.eq|safe }}</div><p>{{ t.text }}</p>
+        <a class="h-more" href="{{ t.page }}">Explore {{ t.eyebrow }} <b aria-hidden="true">›</b></a>
       </div>
     </article>
     {% endfor %}

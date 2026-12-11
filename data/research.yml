@@ -1,5 +1,8 @@
 # RESEARCH THEMES  (used on the Research page AND as the picture tiles on the home page)
 #
+# Each theme also has its own page. Its detailed text is a plain text file in data/themes/ (named after the slug),
+# and papers tagged with the theme in the Publications sheet (Theme column) are listed on it automatically.
+#
 # To use a real photo of your lab instead of the illustration:
 #   1. Upload the photo to the images/lab folder on GitHub (any size, phone photos are fine).
 #   2. Add the line   photo: images/lab/your-file-name.jpg   to the theme below.
@@ -7,6 +10,7 @@
 
 themes:
   - eyebrow: HVDC grids
+    slug: hvdc-grids                    # the page is research-hvdc-grids.html; its text is in data/themes/hvdc-grids.md
     title: HVDC grids and hybrid AC/DC systems
     eq: "P<sub>dc</sub> = V<sub>dc</sub> · I<sub>dc</sub>"
     eq_short: "P<sub>dc</sub> = V<sub>dc</sub> · I<sub>dc</sub>"
@@ -18,6 +22,7 @@ themes:
     # focus: "50% 50%"
 
   - eyebrow: Converters
+    slug: mmc                    # the page is research-mmc.html; its text is in data/themes/mmc.md
     title: Modular multilevel converters (MMC)
     eq: "v<sub>u</sub> + v<sub>l</sub> ≈ V<sub>dc</sub>"
     eq_short: "v<sub>u</sub> + v<sub>l</sub> ≈ V<sub>dc</sub>"
@@ -28,6 +33,7 @@ themes:
     # photo_alt: Laboratory-scale MMC prototype
 
   - eyebrow: Stability
+    slug: interaction-stability                    # the page is research-interaction-stability.html; its text is in data/themes/interaction-stability.md
     title: Converter interaction and stability
     eq: "λ = σ ± jω,&nbsp; ζ = −σ/|λ|"
     eq_short: "λ = σ ± jω"
@@ -37,6 +43,7 @@ themes:
     # photo: images/lab/stability-analysis.jpg
 
   - eyebrow: Computation
+    slug: wide-area-simulation                    # the page is research-wide-area-simulation.html; its text is in data/themes/wide-area-simulation.md
     title: Wide-area simulation and computation
     eq: "ẋ = Ax + Bu,&nbsp; y = Cx + Du"
     eq_short: "ẋ = Ax + Bu"

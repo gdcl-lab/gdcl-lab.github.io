@@ -17,6 +17,13 @@
 </head>
 <body{% if is_home %} class="home"{% endif %}>
 
+{% if vacancies %}
+<div class="vbar" id="vbar" role="region" aria-label="Open positions">
+  <div class="wrap">
+    {% for v in vacancies %}<a class="vbar-item{% if loop.first %} on{% endif %}" href="{{ v.href }}" data-until="{{ v.until }}"><span class="vbar-tag">Open position</span><span class="vbar-text">{{ v.title }}</span><span class="vbar-until">Apply by {{ v.until_display }}</span><b aria-hidden="true">›</b></a>{% endfor %}
+  </div>
+</div>
+{% endif %}
 <header id="site-header">
   <div class="wrap nav">
     <a class="brand" href="index.html"><img src="images/logo-horizontal.jpg" alt="GDCL - {{ site.title }}"></a>
@@ -43,7 +50,7 @@
         <p><a href="{{ site.map_link }}" target="_blank" rel="noopener">Open in Google Maps</a></p>
       </div>
       <div class="foot-links">
-        <div><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="collaborations.html">Collaborations</a></div>
+        <div><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="facilities.html">Facilities</a><a href="publications.html">Publications</a><a href="collaborations.html">Collaborations</a></div>
         <div><h4>Connect</h4><a href="team.html">Team</a><a href="news.html">News</a>{% if gallery.photos %}<a href="gallery.html">Gallery</a>{% endif %}<a href="join.html">Join Us</a><a href="contact.html">Contact</a></div>
       </div>
     </div>

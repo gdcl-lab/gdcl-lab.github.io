@@ -239,7 +239,20 @@ HEADER_ALIASES = {
     "text": "text", "description": "text", "details": "text", "photo": "photo", "image": "photo",
     "photo file": "photo", "highlight": "highlight", "link label": "l1", "link text": "l1", "link": "l1",
     "link url": "u1", "url": "u1", "link 2 label": "l2", "link 2 text": "l2", "link 2 url": "u2",
+    "deadline": "deadline", "apply by": "deadline", "last date": "deadline", "closing date": "deadline",
 }
+
+
+def deadline_date(value):
+    """A deadline as YYYY-MM-DD ('2027-03' means the end of that month); None if empty or not understood."""
+    d = norm_date(value)
+    if not d:
+        return None
+    if len(d) == 10:
+        return d
+    y, m = (d + "-12").split("-")[:2]
+    last = (datetime.date(int(y) + (int(m) == 12), int(m) % 12 + 1, 1) - datetime.timedelta(days=1)).day
+    return f"{y}-{int(m):02d}-{last:02d}"
 
 
 def parse_news(csv_text, news_photos):
@@ -251,11 +264,7 @@ def parse_news(csv_text, news_photos):
     if "date" not in header or "title" not in header:
         raise RuntimeError("the first row of the sheet must contain the headings 'date' and 'title' "
                            "(see news-sheet-template.csv).")
-    photo_lookup = {}
-    for rec in news_photos or []:
-        name = rec["file_name"].lower()
-        photo_lookup[name] = rec["photo"]
-        photo_lookup[Path(name).stem] = rec["photo"]
+    photo_lookup = photo_index(news_photos)
     items = []
     for n, row in enumerate(rows[1:], start=2):
         cell = {}
@@ -294,6 +303,13 @@ def parse_news(csv_text, news_photos):
                     warn(f"{where} ('{title}'): a link was ignored because it does not start with https://")
         if links:
             item["links"] = links
+        if cell.get("deadline"):
+            dl = deadline_date(cell["deadline"])
+            if dl:
+                item["deadline"] = dl
+            else:
+                warn(f"{where} ('{title}'): the deadline '{cell['deadline']}' was not understood and was ignored. "
+                     f"Use 2027-03-15.")
         items.append(item)
     return items
 
@@ -301,7 +317,7 @@ def parse_news(csv_text, news_photos):
 PUB_HEADERS = {
     "year": "year", "type": "type", "title": "title", "authors": "authors", "author": "authors",
     "venue": "venue", "journal": "venue", "conference": "venue", "published in": "venue",
-    "status": "status", "link label": "l1", "link text": "l1", "link": "l1", "link url": "u1", "url": "u1",
+    "status": "status", "theme": "theme", "themes": "theme", "research theme": "theme", "featured": "featured", "selected": "featured", "link label": "l1", "link text": "l1", "link": "l1", "link url": "u1", "url": "u1",
     "doi": "u1", "link 2 label": "l2", "link 2 text": "l2", "link 2 url": "u2",
 }
 PUB_TYPE_WORDS = {"journal": "journal", "journal paper": "journal", "article": "journal",
@@ -346,6 +362,10 @@ def parse_publications(csv_text):
                 "venue": cell["venue"]}
         if cell.get("status"):
             item["status"] = cell["status"]
+        if yes(cell.get("featured")):
+            item["featured"] = True
+        if cell.get("theme"):
+            item["theme"] = cell["theme"]
         links = []
         for lab, url in (("l1", "u1"), ("l2", "u2")):
             if cell.get(url):
@@ -358,6 +378,67 @@ def parse_publications(csv_text):
             item["links"] = links
         items.append(item)
     return items
+
+
+HOME_KEYS = {"hero_headline", "intro_title", "intro_text", "message_title", "message_text", "message_photo",
+             "message_link_label", "message_link_url", "message_until"}
+
+
+def photo_index(news_photos):
+    lookup = {}
+    for rec in news_photos or []:
+        name = rec["file_name"].lower()
+        lookup[name] = rec["photo"]
+        lookup[Path(name).stem] = rec["photo"]
+    return lookup
+
+
+def parse_home(csv_text, news_photos):
+    """The 'Home' tab: two columns, Key and Value. Returns {key: value} for the keys the site understands."""
+    rows = list(csv.reader(io.StringIO(csv_text)))
+    if not rows:
+        raise RuntimeError("the sheet is empty.")
+    out = {}
+    for n, row in enumerate(rows, start=1):
+        if len(row) < 2 or not row[0].strip():
+            continue
+        key = re.sub(r"[\s\-]+", "_", row[0].strip().lower())
+        key = key.replace("notice_", "message_", 1) if key.startswith("notice_") else key     # old name still works
+        value = row[1].strip()
+        if key == "key":
+            continue
+        if key not in HOME_KEYS:
+            warn(f"Home sheet, row {n}: the key '{row[0].strip()}' is not known and was ignored. Known keys: "
+                 f"{', '.join(sorted(HOME_KEYS))}.")
+            continue
+        if value:
+            out[key] = value
+    if not out and not any(r and r[0].strip().lower() == "key" for r in rows):
+        raise RuntimeError("the first column must contain keys such as hero_headline (see home-sheet-template.csv). "
+                           "Is this the right tab?")
+    if "message_until" in out:
+        dl = deadline_date(out["message_until"])
+        if dl:
+            out["message_until"] = dl
+        else:
+            warn(f"Home sheet: message_until '{out['message_until']}' was not understood and was ignored. Use 2027-03-15.")
+            del out["message_until"]
+    if "message_link_url" in out:
+        u = safe_url(out["message_link_url"])
+        if u:
+            out["message_link_url"] = u
+        else:
+            warn("Home sheet: message_link_url was ignored because it does not start with https://")
+            del out["message_link_url"]
+    if "message_photo" in out:
+        p = out["message_photo"]
+        found = photo_index(news_photos).get(p.lower()) or photo_index(news_photos).get(Path(p.lower()).stem)
+        if found:
+            out["message_photo"] = found
+        else:
+            warn(f"Home sheet: the photo '{p}' was not found in the News photos folder, so the notice has no photo.")
+            del out["message_photo"]
+    return out
 
 
 def main():
@@ -389,6 +470,15 @@ def main():
             (CACHE / "news.json").write_text(json.dumps(items, ensure_ascii=False))
         except Exception as e:
             warn(f"News sheet: {e} (keeping the previous copy).")
+    home_gid = os.environ.get("HOME_SHEET_GID", "").strip()
+    home_sheet = os.environ.get("HOME_SHEET_ID", "").strip() or sheet
+    if home_sheet and (home_gid or os.environ.get("HOME_SHEET_ID", "").strip()):
+        try:
+            data = parse_home(fetch_sheet_csv(home_sheet, home_gid), news_photos)
+            (CACHE / "home.json").write_text(json.dumps(data, ensure_ascii=False))
+        except Exception as e:
+            warn(f"Home sheet: {e} (keeping the previous copy).")
+
     pubs_gid = os.environ.get("PUBS_SHEET_GID", "").strip()
     pubs_sheet = os.environ.get("PUBS_SHEET_ID", "").strip() or sheet
     if pubs_sheet and (pubs_gid or os.environ.get("PUBS_SHEET_ID", "").strip()):
@@ -402,7 +492,8 @@ def main():
         p = CACHE / name
         return len(json.loads(p.read_text())) if p.exists() else 0
     print(f"Drive sync finished: {count('gallery.json')} gallery photos, {count('news.json')} news rows, "
-          f"{count('publications.json')} publications, {len(warnings)} warnings.")
+          f"{count('publications.json')} publications, {count('home.json')} home settings, "
+          f"{len(warnings)} warnings.")
 
 
 if __name__ == "__main__":

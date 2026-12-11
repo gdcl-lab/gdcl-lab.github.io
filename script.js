@@ -164,3 +164,17 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
   dlg.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') show(i - 1); if(e.key === 'ArrowRight') show(i + 1); });
 })();
+
+/* ---------- open-positions bar: hides expired items, rotates when there are several ---------- */
+(function(){
+  const bar = document.getElementById('vbar'); if(!bar) return;
+  const today = new Date().toISOString().slice(0, 10);
+  let items = [...bar.querySelectorAll('.vbar-item')].filter(a => { const ok = !a.dataset.until || a.dataset.until >= today; if(!ok) a.remove(); return ok; });
+  if(!items.length){ bar.remove(); return; }
+  let k = 0, paused = false;
+  items.forEach((a, n) => a.classList.toggle('on', n === 0));
+  if(items.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  bar.addEventListener('mouseenter', () => paused = true); bar.addEventListener('mouseleave', () => paused = false);
+  bar.addEventListener('focusin', () => paused = true); bar.addEventListener('focusout', () => paused = false);
+  setInterval(() => { if(paused) return; items[k].classList.remove('on'); k = (k + 1) % items.length; items[k].classList.add('on'); }, 5000);
+})();

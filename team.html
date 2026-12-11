@@ -48,7 +48,7 @@
     <div class="p-grp"{% if loop.first %} style="margin-top:0"{% endif %}><h2>{{ g.title }}</h2>{% if g.subtitle %}<span>{{ g.subtitle }}</span>{% endif %}</div>
     <ul class="p-plain">
       {% for p in g.people %}
-      <li><b>{{ p.name }}</b><time>{{ p.year }}</time><span>{{ p.detail }}</span></li>
+      <li><b>{{ p.name }}</b><time>{{ p.year }}</time>{% if p.detail %}<span>{{ p.detail }}</span>{% endif %}{% if p.now %}<span class="now">Now: {{ p.now }}</span>{% endif %}{{ m.profile_links(p) }}</li>
       {% endfor %}
     </ul>
     {% endfor %}

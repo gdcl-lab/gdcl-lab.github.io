@@ -65,3 +65,23 @@
 {% macro gal_item(ph) -%}
 <a href="{{ ph.photo }}" data-caption="{{ ph.caption or '' }}" data-desc="{{ ph.description or '' }}"><img src="{{ ph.photo }}" alt="{{ ph.caption or '' }}"{% if ph.focus %} style="object-position:{{ ph.focus }}"{% endif %} loading="lazy">{% if ph.caption %}<span>{{ ph.caption }}</span>{% endif %}</a>
 {%- endmacro %}
+
+{% macro join_contact_band(site) %}
+<section class="h-joinc">
+  <div class="wrap reveal">
+    <div class="h-joinc-box">
+      <div class="h-joinc-col">
+        <h3>Join the lab</h3>
+        <p>PhD, MS and M.Tech positions, project roles (JRF, Project Associate), B.Tech projects and summer internships.</p>
+        <a class="btn primary" href="{{ site.join_form }}" target="_blank" rel="noopener">Submit your CV</a>
+      </div>
+      <div class="h-joinc-col">
+        <h3>Get in touch</h3>
+        <p>Collaborations, student enquiries and visits are welcome. Write to <a href="mailto:{{ site.main_email }}">{{ site.main_email }}</a> or use the contact form.</p>
+        <a class="btn outline-light" href="{{ site.contact_form }}" target="_blank" rel="noopener">Contact us</a>
+        <a class="h-more light" href="contact.html">Address and map <b aria-hidden="true">›</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}

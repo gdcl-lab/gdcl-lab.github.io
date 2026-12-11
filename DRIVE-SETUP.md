@@ -78,6 +78,24 @@ The order and the counters on the Publications page are automatic (newest year f
 
 If the publications live in a separate spreadsheet, also add the secret `PUBS_SHEET_ID` with that spreadsheet's ID.
 
+## Part E (optional): home page text, vacancy bar and featured papers
+
+**Home tab (for the PI).** Add a tab called **Home** with two columns, Key and Value (paste `home-sheet-template.csv`).
+Fill in only what you want to change. Keys: `hero_headline` (big headline), `intro_title` and `intro_text` (the
+introduction), and a note from the PI (recent lab highlights): `message_title`, `message_text`, `message_photo` (file name from the News photos folder),
+`message_link_label`, `message_link_url` and `message_until` (the note disappears after this date, for example 2027-01-15).
+Empty values keep the default text. Then add the secret `HOME_SHEET_GID` (the digits after `gid=` of that tab).
+Tip: protect this tab (Data > Protect sheets and ranges) so only the PI can edit it.
+
+**Vacancy bar.** In the News tab add a column **Deadline** (for example 2027-01-15). A row with Category `Open position`
+and a deadline in the future appears in a slim bar above the menu, linking to that item on the News page. It disappears
+by itself after the deadline.
+
+**Research theme of a paper.** In the Publications tab add a column **Theme** and type one or more of `hvdc-grids`, `mmc`, `interaction-stability`, `wide-area-simulation` (separated by commas). The paper is then listed on that research theme page. Papers without a theme only appear on the Publications page.
+
+**Featured papers.** In the Publications tab add a column **Featured** and type `yes` for up to three papers to show on the
+home page. If none are marked, the three newest published papers are shown.
+
 ## If something does not work
 
 | What you see | Meaning and fix |

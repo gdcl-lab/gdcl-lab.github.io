@@ -198,3 +198,98 @@ dialog.lb .lb-p{left:14px}dialog.lb .lb-n{right:14px}
 dialog.lb .lb-x{top:18px;right:18px;transform:none}
 dialog.lb .lb-desc{max-width:720px;margin:6px auto 0;text-align:center;font-size:.92rem;color:#cfe0f3}
 dialog.lb .lb-desc:empty{display:none}
+
+/* ===== Home redesign: vacancy bar, notice, people, publications, join + contact ===== */
+.vbar{background:var(--navy);color:#fff;font-size:.88rem}
+.vbar .wrap{display:grid}
+.vbar-item{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:14px;min-width:0;padding:9px 0;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s}
+.vbar-item.on{opacity:1;pointer-events:auto}
+.vbar-item:hover{text-decoration:none}
+.vbar-item:hover .vbar-text{text-decoration:underline}
+.vbar-tag{flex:none;background:var(--grad);border-radius:999px;padding:2px 10px;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.vbar-text{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.vbar-until{flex:none;color:#b8c8dc}
+.vbar-item b{flex:none;font-size:1.2rem;line-height:1}
+
+.h-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.h-ghost{display:inline-block;border:2px solid rgba(255,255,255,.75);color:#fff;font-family:Montserrat,sans-serif;font-weight:700;padding:12px 26px;border-radius:999px;transition:.2s}
+.h-ghost:hover{text-decoration:none;background:rgba(255,255,255,.14)}
+
+.h-notice{padding:44px 0 0}
+.h-notice-box{display:grid;gap:30px;align-items:center;background:#fff;border-left:5px solid var(--green);border-radius:16px;padding:28px 34px;box-shadow:0 8px 30px rgba(18,41,74,.09)}
+.h-notice-box.has-photo{grid-template-columns:1fr minmax(200px,300px)}
+.h-notice-box h2{font-size:1.5rem;margin-bottom:8px}
+.h-notice-box p{color:var(--muted);margin-bottom:12px;white-space:pre-line}
+.h-notice-box img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+
+.h-domains{padding-bottom:84px}
+.h-lab{padding-top:84px}
+.h-lab .gal{margin-top:34px}
+
+.h-people-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:center}
+.h-people h2{margin-bottom:14px}
+.h-counts{list-style:none;display:flex;flex-wrap:wrap;gap:14px 36px;margin:0;padding:0}
+.h-counts li{display:flex;flex-direction:column;min-width:120px}
+.h-counts b{font-family:Montserrat,sans-serif;font-size:2.8rem;font-weight:800;line-height:1;color:var(--navy)}
+.h-counts span{color:var(--muted);font-size:.92rem;margin-top:6px}
+
+.h-pubs{padding:84px 0 40px}
+.h-pubs .lead{margin-bottom:26px}
+.h-pubcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.h-pubcard{display:flex;flex-direction:column;background:#fff;border-radius:16px;border-top:4px solid var(--green);padding:20px 22px;box-shadow:0 6px 24px rgba(18,41,74,.08)}
+.h-pubmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.h-pubmeta .badge{background:#fff4dc;color:#8a5a00;border-radius:999px;padding:1px 9px;letter-spacing:.04em}
+.h-pubmeta .badge.ok{background:#dcf5ea;color:#0d7a54}
+.h-pubcard h3{font-size:1.02rem;line-height:1.3;margin-bottom:8px}
+.h-pubcard .au{color:var(--muted);font-size:.88rem;margin-bottom:6px}
+.h-pubcard .ve{font-style:italic;color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.h-pubcard .links{margin-top:auto}
+
+.btn.outline-light{border-color:rgba(255,255,255,.7);color:#fff}
+.btn.outline-light:hover{background:rgba(255,255,255,.12)}
+.h-joinc{padding:20px 0 90px}
+.h-joinc-box{display:grid;grid-template-columns:1fr 1fr;background:var(--navy);color:#fff;border-radius:22px;background-image:radial-gradient(520px 220px at 100% 0%,rgba(10,135,200,.35),transparent 70%);overflow:hidden}
+.h-joinc-col{padding:38px 42px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.h-joinc-col+.h-joinc-col{border-left:1px solid rgba(255,255,255,.18)}
+.h-joinc h3{color:#fff;font-size:1.5rem}
+.h-joinc p{color:#cfe0f3;max-width:48ch}
+.h-joinc p a{color:#fff;text-decoration:underline}
+
+@media(max-width:900px){
+  .h-people-grid,.h-joinc-box{grid-template-columns:1fr}
+  .h-pubcards{grid-template-columns:1fr}
+  .h-joinc-col+.h-joinc-col{border-left:0;border-top:1px solid rgba(255,255,255,.18)}
+  .h-notice-box.has-photo{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .vbar-until,.vbar-tag{display:none}
+  .h-joinc-col{padding:28px 24px}
+  .h-notice-box{padding:22px}
+  .h-counts{gap:14px 24px}
+}
+@media(prefers-reduced-motion:reduce){.vbar-item{transition:none}}
+
+/* ---- round 2: PI note, people over the picture, partner logos ---- */
+.h-notice-box{border-left-width:5px}
+.h-quote{font-size:1.1rem;line-height:1.6;color:var(--text);max-width:62ch}
+.h-notice-box.has-photo{grid-template-columns:1fr minmax(220px,340px)}
+.h-notice-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.h-sign{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid #e2eaf2}
+.h-sign img,.h-sign span{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--grad);color:#fff;font-family:Montserrat,sans-serif;font-weight:700}
+.h-sign b{display:block;color:var(--navy);font-family:Montserrat,sans-serif;font-size:.98rem}
+.h-sign small{color:var(--muted)}
+
+.h-people{position:relative;overflow:hidden;padding:84px 0;background:#e8f1f7}
+.h-people-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;max-width:none;opacity:.55}
+.h-people::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.6) 40%,rgba(255,255,255,.1) 100%)}
+.h-people .wrap{position:relative;z-index:2}
+
+.h-chips .h-logo{display:grid;place-items:center;width:150px;height:78px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #d6e2ee}
+.h-chips .h-logo:hover{background:#fff;border-color:var(--blue)}
+.h-logo img{max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.8;transition:.25s}
+.h-logo:hover img{filter:none;opacity:1}
+@media(max-width:560px){.h-chips .h-logo{width:calc(50% - 6px)}}
+
+.h-counts li{background:rgba(255,255,255,.88);border-radius:14px;padding:16px 22px;box-shadow:0 6px 20px rgba(18,41,74,.1);backdrop-filter:blur(2px)}
+.h-people{padding:70px 0}
+.h-chips{align-items:center}

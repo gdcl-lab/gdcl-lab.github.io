@@ -1,0 +1,65 @@
+{# TEMPLATE for every research theme page. The theme comes from data/research.yml, its text from data/themes/<slug>.md. #}
+{% extends "_includes/base.html" %}
+{% import "_includes/macros.html" as m with context %}
+{% set title = theme.title %}
+{% set description = theme.text %}
+
+{% block content %}
+{{ m.page_hero(theme.photo or theme.illustration, theme.focus or "50% 50%", "Research", theme.title, theme.text) }}
+
+<section class="p-sec">
+  <div class="wrap p-theme-grid reveal">
+    <div class="p-prose">
+      <div class="p-eq">{{ theme.eq|safe }}</div>
+      {% if theme_html %}{{ theme_html|safe }}{% else %}<p>{{ theme.text }}</p>{% endif %}
+    </div>
+    <aside class="p-aside">
+      <h3>At a glance</h3>
+      <ul>
+        <li><b>{{ theme_pubs|length }}</b> related paper{{ '' if theme_pubs|length == 1 else 's' }}{% if theme_pubs %} <a href="#papers">(see below)</a>{% endif %}</li>
+        <li><a href="research.html">All research themes</a></li>
+        <li><a href="facilities.html">Lab facilities</a></li>
+        <li><a href="collaborations.html">Collaborations</a></li>
+        <li><a href="join.html">Join the lab</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+{% if theme.photos %}
+<section class="alt p-sec">
+  <div class="wrap reveal">
+    <h2>Pictures</h2>
+    <div class="gal" data-gal>{% for ph in theme.photos %}{{ m.gal_item(ph) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if theme_pubs %}
+<section class="p-sec" id="papers">
+  <div class="wrap reveal">
+    <h2>Related publications</h2>
+    <p class="lead">Papers and reports from the lab on this theme. <a href="publications.html">All publications ›</a></p>
+    <div class="p-publist">
+      {% for p in theme_pubs %}
+      <div class="pub" data-type="{{ p.type }}"><div class="yr">{{ p.year }}</div><div><b>{{ p.title }}</b><span class="au">{{ p.authors }}</span><em>{{ p.venue }}</em>{% if p.status %}<span class="badge{% if p.status|lower == 'accepted' %} ok{% endif %}">{{ p.status }}</span>{% endif %}{% if p.links %}<div class="links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}</div>{% endif %}</div><span class="ty">{{ p.type_label }}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="alt p-sec">
+  <div class="wrap reveal">
+    <h2>Other research themes</h2>
+    <div class="p-others">
+      {% for t in other_themes %}
+      <a class="p-other" href="{{ t.page }}"><span>{{ t.eyebrow }}</span><b>{{ t.title }}</b><i>Read more ›</i></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ m.join_band(site, "p-sec tight") }}
+<div style="height:84px"></div>
+{% endblock %}

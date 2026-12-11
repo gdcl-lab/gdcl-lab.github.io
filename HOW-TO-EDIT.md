@@ -105,3 +105,16 @@ After either change, update `url:` in `data/site.yml`.
 - Ask people before publishing their photo, and only upload partner logos you have permission to use.
 - Fonts are stored in the `fonts/` folder, so the site does not depend on Google.
 - GitHub keeps the full history: any edit can be undone from the file's **History**.
+
+## New pages and sections (home redesign)
+
+| What | Where to edit |
+|---|---|
+| Home headline, introduction, "Inside the lab" text | `data/home.yml` (or the **Home** tab of the Google Sheet, see DRIVE-SETUP.md Part E) |
+| "A note from the PI" box on the home page | **Home** tab of the Google Sheet (`message_*` keys) |
+| Open-positions bar at the top | **Deadline** column of the News tab (Category: Open position) |
+| Facilities page (hardware, tools, computing) | `data/facilities.yml` |
+| Text of each research theme page | `data/themes/<theme>.md` (plain text, `## Heading` and `- ` bullets) |
+| Which papers appear on a theme page | **Theme** column of the Publications tab |
+| Papers shown on the home page | **Featured** column of the Publications tab (`yes`) |
+| Partner logos | upload to `images/partners/`, named like the partner: `iit-bombay.png` |

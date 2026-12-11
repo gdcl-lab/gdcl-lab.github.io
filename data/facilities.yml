@@ -1,0 +1,27 @@
+# FACILITIES PAGE: the hardware, simulators and computing resources of the lab
+# Edit the text below, or copy a block to add an item. Only list what the lab really has.
+# A real photo (upload it to images/lab) replaces the illustration:  photo: images/lab/your-photo.jpg
+
+intro: The hardware, simulators and computing resources behind our research. They let us test models and controllers beyond theory, on realistic converters and large networks.
+
+hardware:
+  - title: Laboratory-scale MMC prototype
+    text: A laboratory-scale modular multilevel converter used to validate small-signal models, compare capacitor-voltage balancing strategies and test controllers in unbalanced and weak AC conditions.
+    illustration: images/mmc.svg
+    illustration_alt: Illustration of modular multilevel converter valve stacks in a converter hall
+    # photo: images/lab/mmc-prototype.jpg
+    # photo_alt: The laboratory-scale MMC prototype
+  # - title: Real-time simulator / controller hardware (example, replace with your own)
+  #   text: One or two sentences on what it is and what you use it for.
+  #   illustration: images/hvdc.svg
+  #   illustration_alt: Short description of the picture
+
+# Simulation and analysis tools, and computing. Plain lists: one short line each.
+software:
+  - PSCAD for electromagnetic-transient (EMT) simulation
+  # - MATLAB / Simulink
+  # - Python and open-source power-system tools
+
+computing:
+  # - High-performance computing cluster for large-scale simulation
+  # - Add workstations or servers here

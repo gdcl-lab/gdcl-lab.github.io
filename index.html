@@ -6,75 +6,85 @@
 {% set description = "Grid Dynamics and Computation Laboratory, IIT Indore: control, dynamics and stability of converter-infeed power systems, HVDC grids and modular multilevel converters (MMC)." %}
 
 {% block content %}
-<!-- 1. Full-width hero picture with headline -->
+<!-- 1. Hero: headline (editable in the Home sheet) and two buttons -->
 <section class="h-hero">
   <img class="h-hero-img" src="images/hero-grid.svg" alt="Illustration of an HVDC transmission corridor at dusk running into a converter station, with wind turbines on the horizon">
   {{ m.eqs() }}
   <div class="wrap h-hero-inner">
-    <h1>Modeling, analysing and computing the dynamics of modern power grids</h1>
-    <a class="h-pill" href="about.html"><span>Discover what we do</span><b aria-hidden="true">›</b></a>
+    <h1>{{ home.hero_headline }}</h1>
+    <div class="h-cta">
+      <a class="h-pill" href="research.html"><span>Explore our research</span><b aria-hidden="true">›</b></a>
+      <a class="h-ghost" href="join.html">Join the lab</a>
+    </div>
   </div>
   <div class="wrap h-hero-foot"><span>HVDC grids</span><span>Modular multilevel converters</span><span>Converter interaction &amp; stability</span><span>Wide-area simulation</span></div>
 </section>
 
-<!-- 2. Mission statement -->
+<!-- 2. A note from the PI: recent lab highlights (Home sheet, keys message_*). Shown until its optional end date. -->
+{% if notice %}
+<section class="h-notice">
+  <div class="wrap reveal">
+    <div class="h-notice-box{% if notice.photo %} has-photo{% endif %}">
+      <div>
+        <div class="eyebrow">A note from the PI</div>
+        {% if notice.title %}<h2>{{ notice.title }}</h2>{% endif %}
+        {% if notice.text %}<p class="h-quote">{{ notice.text }}</p>{% endif %}
+        {% if notice.link_url %}<a class="h-more" href="{{ notice.link_url }}"{% if notice.link_url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ notice.link_label or 'Read more' }} <b aria-hidden="true">›</b></a>{% endif %}
+        <div class="h-sign">{% if team.pi.photo %}<img src="{{ team.pi.photo }}" alt="">{% else %}<span aria-hidden="true">{{ team.pi.initials }}</span>{% endif %}<div><b>{{ team.pi.name }}</b><small>Principal investigator</small></div></div>
+      </div>
+      {% if notice.photo %}<img class="h-notice-img" src="{{ notice.photo }}" alt="{{ notice.title or '' }}" loading="lazy">{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 3. Short introduction -->
 <section class="h-statement">
   <div class="wrap h-statement-grid reveal">
-    <h2 class="h-big">Our goal is clear: stable and secure power grids with power electronics at their core.</h2>
+    <h2 class="h-big">{{ home.intro_title }}</h2>
     <div>
-      <p>The Grid Dynamics and Computation Laboratory studies the control, dynamics and stability of converter-infeed power systems. As HVDC links, renewables and storage connect through power electronic converters, grids behave in new ways. We build the models, methods and tools that keep them stable.</p>
+      <p>{{ home.intro_text }}</p>
       <a class="h-more" href="about.html">About the lab <b aria-hidden="true">›</b></a>
     </div>
   </div>
 </section>
 
-<!-- 3. Alternating image + text blocks (edit in data/home.yml) -->
-<section class="h-blocks">
-  <div class="wrap">
-    {% for b in home.blocks %}
-    <article class="h-row{% if loop.index is even %} flip{% endif %} reveal">
-      <div class="h-img">{{ m.pic(b) }}</div>
-      <div class="h-txt">
-        <div class="eyebrow">{{ b.eyebrow }}</div>
-        <h3>{{ b.title }}</h3>
-        <p>{{ b.text }}</p>
-        <a class="h-more" href="{{ b.link.href }}">{{ b.link.label }} <b aria-hidden="true">›</b></a>
-      </div>
-    </article>
-    {% endfor %}
+<!-- 4. Research: the four themes as picture tiles (data/research.yml) -->
+<section class="alt h-domains">
+  <div class="wrap reveal">
+    <h2>Our research</h2>
+    <p class="lead">Four connected directions, from converter-level design to system-level analysis and computation. <a href="research.html">All research ›</a></p>
+    <div class="h-tiles">
+      {% for t in research.themes %}
+      <a class="h-tile" href="{{ t.page }}">{{ m.pic(t, decorative=true) }}<div><span>{{ t.eq_short|safe }}</span><h3>{{ t.title }}</h3><b>Read more ›</b></div></a>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
-<!-- 4. Research domains as picture tiles (edit in data/research.yml) -->
-<section class="alt h-domains">
-  <div class="wrap reveal">
-    <h2>Our research domains</h2>
-    <p class="lead">Four connected directions, from converter-level design to system-level analysis and computation.</p>
-    <div class="h-tiles">
-      {% for t in research.themes %}
-      <a class="h-tile" href="research.html">{{ m.pic(t, decorative=true) }}<div><span>{{ t.eq_short|safe }}</span><h3>{{ t.title }}</h3><b>Read more ›</b></div></a>
-      {% endfor %}
-    </div>
-    <div class="h-interests">
-      <div class="h-int-head">
-        <div class="eyebrow">Research interests</div>
-        <h3>What we work on</h3>
-        <a class="h-more" href="research.html">All research themes <b aria-hidden="true">›</b></a>
+<!-- 5. Inside the lab: leads to the Facilities page (hardware, tools, computing) -->
+{% if home.lab %}
+<section class="h-blocks h-lab">
+  <div class="wrap">
+    <article class="h-row reveal">
+      <div class="h-img">{{ m.pic(home.lab) }}</div>
+      <div class="h-txt">
+        <div class="eyebrow">{{ home.lab.eyebrow or 'Inside the lab' }}</div>
+        <h3>{{ home.lab.title }}</h3>
+        <p>{{ home.lab.text }}</p>
+        <a class="h-more" href="facilities.html">{{ home.lab.link_label or 'Explore the facilities' }} <b aria-hidden="true">›</b></a>
       </div>
-      <ul class="h-int-list">
-        {% for i in research.interests %}<li>{{ i }}</li>
-        {% endfor %}
-      </ul>
-    </div>
+    </article>
   </div>
 </section>
+{% endif %}
 
 <!-- 5. Lab events and highlights slideshow (fed by data/news.yml: items with highlight: true) -->
 {% if highlights %}
 <section class="h-events">
   <div class="wrap reveal">
     <h2>Lab events and recent highlights</h2>
-    <p class="lead">Conferences, visits, milestones and life in the lab. <a href="news.html">All news ›</a></p>
+    <p class="lead">Conferences, visits and milestones. <a href="news.html">All news ›</a></p>
     <div class="h-show" id="show" aria-roledescription="carousel" aria-label="Lab events and highlights">
       {% for n in highlights %}
       <figure class="h-slide{% if loop.first %} on{% endif %}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}">
@@ -90,14 +100,33 @@
 </section>
 {% endif %}
 
-<!-- 5b. Life in the lab: newest photos from data/gallery.yml (hidden while there are none) -->
-{% if gallery.photos %}
-<section class="alt h-life">
+<!-- 7. Our people: live head-counts from data/team.yml, over the connected-dots picture -->
+<section class="h-people">
+  <img class="h-people-bg" src="images/people.svg" alt="" loading="lazy">
   <div class="wrap reveal">
-    <h2>Life in the lab</h2>
-    <p class="lead">Moments from experiments, visits and events. <a href="gallery.html">Open the gallery ›</a></p>
-    <div class="gal" data-gal>
-      {% for ph in gallery.photos[:6] %}{{ m.gal_item(ph) }}{% endfor %}
+    <div class="h-people-grid">
+      <div>
+        <div class="eyebrow">Our people</div>
+        <h2>A growing team of researchers and students</h2>
+        <a class="h-more" href="team.html">Meet the team <b aria-hidden="true">›</b></a>
+      </div>
+      <ul class="h-counts">
+        {% for key, label in [('postdoc','Postdoctoral researchers'),('phd','PhD scholars'),('ms','MS and M.Tech students'),('btech','B.Tech project students')] %}{% if people_counts[key] %}<li><b>{{ people_counts[key] }}</b><span>{{ label }}</span></li>{% endif %}{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Selected publications: marked "featured" in the sheet, otherwise the three newest published papers -->
+{% if selected_pubs %}
+<section class="h-pubs">
+  <div class="wrap reveal">
+    <h2>Selected publications</h2>
+    <p class="lead">Recent papers from the lab. <a href="publications.html">All publications ›</a></p>
+    <div class="h-pubcards">
+      {% for p in selected_pubs %}
+      <article class="h-pubcard"><div class="h-pubmeta"><span>{{ p.year }}</span><span>{{ p.type_label }}</span>{% if p.status %}<span class="badge{% if p.status|lower == 'accepted' %} ok{% endif %}">{{ p.status }}</span>{% endif %}</div><h3>{{ p.title }}</h3><p class="au">{{ p.authors }}</p><p class="ve">{{ p.venue }}</p>{% if p.links %}<div class="links">{% for l in p.links[:1] %}<a class="h-more" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <b aria-hidden="true">›</b></a>{% endfor %}</div>{% endif %}</article>
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -109,14 +138,11 @@
     <h2>Collaborations and funding</h2>
     <p class="lead">We work with institutes in India and abroad, and with the agencies and companies that support our research. <a href="collaborations.html">See all collaborations ›</a></p>
     {% for g in collaborations.groups %}
-    <div class="h-pgroup"><h3>{{ g.title }}</h3><div class="h-chips">{% for p in g.partners %}{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}<span>{{ p.name }}</span>{% endif %}{% endfor %}</div></div>
+    <div class="h-pgroup"><h3>{{ g.title }}</h3><div class="h-chips">{% for p in g.partners %}{% if p.logo %}{% if p.url %}<a class="h-logo" href="{{ p.url }}" target="_blank" rel="noopener" title="{{ p.name }}"><img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy"></a>{% else %}<span class="h-logo" title="{{ p.name }}"><img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy"></span>{% endif %}{% elif p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}<span>{{ p.name }}</span>{% endif %}{% endfor %}</div></div>
     {% endfor %}
   </div>
 </section>
 
-<!-- 6. Join band -->
-{{ m.join_band(site) }}
-
-<!-- 7. Questions band -->
-{{ m.ask_band(site) }}
+<!-- 10. Join the lab and get in touch, in one band -->
+{{ m.join_contact_band(site) }}
 {% endblock %}

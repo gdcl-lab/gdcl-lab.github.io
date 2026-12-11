@@ -137,8 +137,12 @@ team = load("team.yml") or {}
 pubs_raw = (load("publications.yml") or []) + load_cache("publications.json")
 research = load("research.yml") or {}
 home = load("home.yml") or {}
+_home_cache = load_cache("home.json")
+if isinstance(_home_cache, dict):                       # settings typed by the PI in the Home tab of the Google Sheet
+    home.update({k: v for k, v in _home_cache.items() if v})
 collaborations = load("collaborations.yml") or {}
 gallery = load("gallery.yml") or {}
+facilities = load("facilities.yml") or {}
 
 # news
 news = []
@@ -153,11 +157,35 @@ for i, n in enumerate(news_raw, 1):
     check_file(n.get("photo"), where)
     photo = n.get("photo")
     n["thumb"] = photo if photo and not photo.lower().endswith(".svg") else None
+    n["anchor"] = "n-" + re.sub(r"[^a-z0-9]+", "-", f"{n.get('date', '')} {n['title']}".lower()).strip("-")[:60]
+    dl = n.get("deadline")
+    if dl:
+        dl = str(dl)[:10]
+        try:
+            datetime.date.fromisoformat(dl)
+            n["deadline"] = dl
+        except ValueError:
+            err(f"{where}: deadline must look like 2027-03-15 (found '{dl}').")
+            n["deadline"] = None
+    else:
+        n["deadline"] = None
     if photo and not photo.lower().endswith(".svg") and n.get("alt") is None:
         warnings.append(f"{where}: add an  alt:  line describing the photo (helps visually impaired visitors).")
     news.append(n)
 news.sort(key=lambda n: n["sort_key"], reverse=True)          # stable: ties keep file order
 highlights = [n for n in news if n.get("highlight")][: int(site.get("home_slides", 6))]
+
+# slim bar above the menu: open positions whose deadline has not passed (hides itself afterwards)
+TODAY = datetime.date.today().isoformat()
+def _is_vacancy(n):
+    c = str(n.get("category", "")).lower()
+    return "vacanc" in c or c == "open position" or "position" in c
+vacancies = []
+for n in sorted((n for n in news if n.get("deadline") and n["deadline"] >= TODAY and _is_vacancy(n)),
+                key=lambda n: n["deadline"])[: int(site.get("vacancy_bar_max", 3))]:
+    d = datetime.date.fromisoformat(n["deadline"])
+    vacancies.append({"title": n["title"], "until": n["deadline"], "until_display": f"{d.day} {d.strftime('%b %Y')}",
+                      "href": "news.html#" + n["anchor"]})
 
 # publications
 pubs = []
@@ -175,6 +203,9 @@ for i, p in enumerate(pubs_raw, 1):
         p["year"] = 0
     pubs.append(p)
 pubs.sort(key=lambda p: p["year"], reverse=True)
+featured = [p for p in pubs if p.get("featured")]
+_others = [p for p in pubs if not p.get("featured") and str(p.get("status", "")).lower() != "submitted"]
+selected_pubs = (featured + _others)[:3]                  # papers marked featured first, then the newest published ones
 pub_counts = {"all": len(pubs), **{t: sum(1 for p in pubs if p["type"] == t) for t in PUB_TYPES}}
 
 # team
@@ -194,17 +225,53 @@ for g in team.get("groups") or []:
         check_file(p.get("photo"), where)
         check_file(p.get("cv"), where)
 
+# live head-counts for the home page ("cards" groups only, so alumni and past students are not counted)
+people_counts = {"postdoc": 0, "phd": 0, "ms": 0, "btech": 0}
+for g in team.get("groups") or []:
+    if "alumni" in str(g.get("title", "")).lower():
+        continue
+    if g.get("style") != "cards":                      # a list of B.Tech students: count the ones whose project year is this year or later
+        if "btech" in str(g.get("title", "")).lower().replace(".", "").replace(" ", ""):
+            people_counts["btech"] += sum(1 for p in g.get("people") or [] if str(p.get("year", ""))[:4].isdigit()
+                                          and int(str(p["year"])[:4]) >= datetime.date.today().year)
+        continue
+    for p in g.get("people") or []:
+        r = str(p.get("role", "")).lower().replace(".", "").replace(" ", "")
+        if "post" in r:
+            people_counts["postdoc"] += 1
+        elif "phd" in r:
+            people_counts["phd"] += 1
+        elif "btech" in r:
+            people_counts["btech"] += 1
+        elif "mtech" in r or r.startswith("ms"):
+            people_counts["ms"] += 1
+
 # research + home
 for t in research.get("themes") or []:
     where = f"data/research.yml, theme '{t.get('title')}'"
     need(t, ["title", "text", "illustration"], where)
+    t["slug"] = re.sub(r"[^a-z0-9]+", "-", str(t.get("slug") or t.get("eyebrow") or t.get("title")).lower()).strip("-")
+    t["page"] = f"research-{t['slug']}.html"
     check_file(t.get("photo"), where)
     check_file(t.get("illustration"), where)
-for b in home.get("blocks") or []:
-    where = f"data/home.yml, block '{b.get('title')}'"
-    need(b, ["title", "text", "illustration"], where)
-    check_file(b.get("photo"), where)
-    check_file(b.get("illustration"), where)
+if home.get("lab"):
+    where = "data/home.yml, lab block"
+    need(home["lab"], ["title", "text", "illustration"], where)
+    check_file(home["lab"].get("photo"), where)
+    check_file(home["lab"].get("illustration"), where)
+check_file(home.get("message_photo"), "the Home sheet (message_photo)")
+notice = None
+if (home.get("message_title") or home.get("message_text")) and (not home.get("message_until") or home["message_until"] >= TODAY):
+    notice = {k[8:]: home.get(k) for k in ("message_title", "message_text", "message_photo", "message_link_label",
+                                           "message_link_url", "message_until")}
+
+# facilities
+for sect in ("hardware",):
+    for j, f in enumerate(facilities.get(sect) or [], 1):
+        where = f"data/facilities.yml, {sect} item {j} ('{f.get('title', '?')}')"
+        need(f, ["title", "text", "illustration"], where)
+        check_file(f.get("photo"), where)
+        check_file(f.get("illustration"), where)
 
 # collaborations
 for g in collaborations.get("groups") or []:
@@ -212,6 +279,12 @@ for g in collaborations.get("groups") or []:
     for j, p in enumerate(g["partners"], 1):
         where = f"data/collaborations.yml, group '{g.get('title')}', partner {j}"
         need(p, ["name"], where)
+        if not p.get("logo"):                                 # images/partners/<name-in-lowercase-with-dashes>.png|svg|jpg|webp
+            stem = re.sub(r"[^a-z0-9]+", "-", str(p["name"]).lower()).strip("-")
+            for ext in (".svg", ".png", ".jpg", ".jpeg", ".webp"):
+                if (ROOT / "images" / "partners" / (stem + ext)).is_file():
+                    p["logo"] = f"images/partners/{stem}{ext}"
+                    break
         check_file(p.get("logo"), where)
 
 # gallery
@@ -246,15 +319,46 @@ OUT.mkdir()
 
 env = Environment(loader=FileSystemLoader(str(ROOT)), autoescape=select_autoescape(["html"]),
                   trim_blocks=False, lstrip_blocks=False)
-context = dict(site=site, news=news, highlights=highlights, team=team, publications=pubs,
-               pub_counts=pub_counts, research=research, home=home, collaborations=collaborations, gallery=gallery,
+context = dict(site=site, news=news, highlights=highlights, team=team, publications=pubs, vacancies=vacancies,
+               notice=notice, people_counts=people_counts, selected_pubs=selected_pubs,
+               pub_counts=pub_counts, research=research, facilities=facilities, home=home, collaborations=collaborations, gallery=gallery,
                year=datetime.date.today().year)
 
-pages = sorted(p for p in ROOT.glob("*.html") if not (p.name == "gallery.html" and not photos))
+pages = sorted(p for p in ROOT.glob("*.html") if p.name != "theme.html" and not (p.name == "gallery.html" and not photos))
 for page in pages:
     html = env.get_template(page.name).render(current=page.name, **context)
     (OUT / page.name).write_text(html, encoding="utf-8")
-print(f"Built {len(pages)} pages.")
+
+# one page per research theme: text from data/themes/<slug>.md, related papers from the Theme column
+try:
+    import markdown as _md
+except ImportError:
+    _md = None
+    warnings.append("The 'markdown' package is not installed, so the research theme pages show only their summaries.")
+themes = research.get("themes") or []
+theme_pages = []
+for i, t in enumerate(themes):
+    md_file = ROOT / "data" / "themes" / f"{t['slug']}.md"
+    body = ""
+    if md_file.is_file() and _md:
+        body = _md.markdown(md_file.read_text(encoding="utf-8"), extensions=["extra", "sane_lists"])
+    elif not md_file.is_file():
+        warnings.append(f"data/themes/{t['slug']}.md does not exist yet, so the page '{t['title']}' shows only its summary.")
+    keys = {t["slug"], str(t.get("eyebrow", "")).lower(), t["slug"].replace("-", "")}
+    t_pubs = [p for p in pubs if keys & {x.strip().lower() for x in re.split(r"[;,]", str(p.get("theme", ""))) if x.strip()}]
+    html = env.get_template("theme.html").render(
+        current="research.html", theme=t, theme_html=body, theme_pubs=t_pubs,
+        theme_prev=themes[i - 1] if i else None, theme_next=themes[i + 1] if i + 1 < len(themes) else None,
+        other_themes=[x for x in themes if x is not t], **context)
+    (OUT / t["page"]).write_text(html, encoding="utf-8")
+    theme_pages.append(t["page"])
+for p in pubs:                                                                   # tell the editor about unknown theme names
+    for x in re.split(r"[;,]", str(p.get("theme", ""))):
+        x = x.strip().lower()
+        if x and not any(x in {t["slug"], str(t.get("eyebrow", "")).lower(), t["slug"].replace("-", "")} for t in themes):
+            warnings.append(f"Publication '{p['title'][:50]}': the theme '{x}' does not match any research theme "
+                            f"({', '.join(t['slug'] for t in themes)}).")
+print(f"Built {len(pages) + len(theme_pages)} pages.")
 
 # ----------------------------------------------------------------------------- static files
 for f in ROOT.glob("*"):
@@ -266,7 +370,8 @@ for folder in ("fonts", "files"):          # fonts, and PDFs such as CVs
         shutil.copytree(ROOT / folder, OUT / folder)
 (OUT / ".nojekyll").write_text("")
 
-urls = [f"{site.get('url', '').rstrip('/')}/{p.name if p.name != 'index.html' else ''}" for p in pages if p.name != "404.html"]
+urls = [f"{site.get('url', '').rstrip('/')}/{p.name if p.name != 'index.html' else ''}" for p in pages if p.name != "404.html"] + \
+       [f"{site.get('url', '').rstrip('/')}/{n}" for n in theme_pages]
 (OUT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
