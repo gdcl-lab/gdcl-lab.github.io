@@ -24,8 +24,8 @@ nav:                       # the top menu, in order
 
 emails:
   - powerdyn101@gmail.com
-  - lokesh@iiti.ac.in
-main_email: lokesh@iiti.ac.in
+#  - lokesh@iiti.ac.in
+main_email: powerdyn101@gmail.com
 
 join_form: https://docs.google.com/forms/d/e/1FAIpQLSeubSmCvU0OahdhebVljgupJyZ5eQfEjfkGy8SmHtwso7TkWA/viewform?usp=dialog
 contact_form: https://docs.google.com/forms/d/e/1FAIpQLSfERuCvrAT9KfMFXqS3rf31dA7aDRgN2YZx3nTAeigzly0vkQ/viewform?usp=dialog
